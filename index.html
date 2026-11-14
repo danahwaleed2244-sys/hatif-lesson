@@ -1,0 +1,470 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>الهاتف المحمول – الدرس الأول</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+Bhaijaan+2:wght@500;700;800&family=Noto+Naskh+Arabic:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#EAF3FF; --surface:#FFFFFF; --ink:#1D3557; --muted:#5B6E8C;
+  --orange:#EF7B3E; --teal:#16A39A; --sand:#F4C542; --red:#E5484D;
+  --line:#CFE0F5; --soft:#F3F8FF; --okbg:#E3F7F4; --badbg:#FDECEC;
+  --display:"Baloo Bhaijaan 2","Noto Naskh Arabic",Tahoma,sans-serif;
+  --text:"Noto Naskh Arabic","Traditional Arabic",Tahoma,serif;
+  color-scheme:light;
+  box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px);
+  padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --bg:#0F1B2D; --surface:#17263D; --ink:#EAF1FB; --muted:#A3B3CC;
+    --line:#2A3E5C; --soft:#1C2F4A; --okbg:#123A38; --badbg:#3D1E24;
+    color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#0F1B2D; --surface:#17263D; --ink:#EAF1FB; --muted:#A3B3CC;
+  --line:#2A3E5C; --soft:#1C2F4A; --okbg:#123A38; --badbg:#3D1E24;
+  color-scheme:dark;
+}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*,*::before,*::after{box-sizing:inherit}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--text);line-height:1.9;-webkit-tap-highlight-color:transparent}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible,input:focus-visible{outline:3px solid var(--orange);outline-offset:2px}
+.wrap{max-width:760px;margin:0 auto;padding:16px 16px 48px}
+
+header{text-align:center;padding:8px 0 4px}
+header .lesson{font-family:var(--display);color:var(--orange);font-weight:700;font-size:1rem;margin:0}
+header h1{font-family:var(--display);font-weight:800;font-size:clamp(2rem,7vw,2.8rem);line-height:1.2;margin:0}
+.meta{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 10px;margin:8px 0 4px;font-family:var(--display);font-weight:700;font-size:.95rem}
+.meta span{background:var(--soft);border:2px solid var(--line);border-radius:12px;padding:0 12px}
+.stars-total{display:inline-flex;align-items:center;gap:6px;margin-top:6px;font-family:var(--display);font-weight:700;background:var(--surface);border:2px solid var(--line);border-radius:999px;padding:2px 14px}
+
+/* level road */
+.road{position:relative;display:flex;justify-content:space-between;align-items:center;margin:18px 4px 22px;padding:0 6px}
+.road::before{content:"";position:absolute;inset:50% 30px auto;height:8px;transform:translateY(-50%);background:repeating-linear-gradient(90deg,var(--line) 0 14px,transparent 14px 22px);border-radius:8px}
+.road .fill{position:absolute;right:30px;top:50%;height:8px;transform:translateY(-50%);background:var(--teal);border-radius:8px;transition:width .5s ease}
+.stop{position:relative;z-index:1;display:flex;flex-direction:column;align-items:center;gap:4px;background:none;border:0;padding:0;font-family:var(--display)}
+.stop .dot{width:52px;height:52px;border-radius:50%;display:grid;place-items:center;font-size:1.35rem;font-weight:800;background:var(--surface);border:3px solid var(--line);color:var(--muted);transition:transform .2s}
+.stop .lbl{font-size:.8rem;font-weight:700;color:var(--muted);white-space:nowrap}
+.stop.open .dot{border-color:var(--orange);color:var(--orange)}
+.stop.done .dot{background:var(--teal);border-color:var(--teal);color:#fff}
+.stop.current .dot{transform:scale(1.15);box-shadow:0 0 0 6px color-mix(in srgb,var(--orange) 25%,transparent)}
+.stop.current .lbl{color:var(--ink)}
+.stop.locked{cursor:not-allowed;opacity:.6}
+
+.stage{display:none;background:var(--surface);border:2px solid var(--line);border-radius:22px;padding:20px 18px 22px}
+.stage.active{display:block;animation:pop .35s ease}
+@keyframes pop{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.stage h2{font-family:var(--display);font-weight:800;font-size:1.5rem;margin:0 0 2px;line-height:1.4}
+.stage .task{margin:0 0 16px;color:var(--muted);font-size:1.05rem}
+
+/* passage */
+.passage p{font-size:1.3rem;line-height:2.25;margin:0 0 10px}
+.who{font-weight:700;color:var(--orange)}
+.sign{display:inline-block;background:var(--badbg);color:var(--red);border-radius:8px;padding:0 8px;font-weight:700}
+.row{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+.btn{border:0;border-radius:14px;padding:10px 20px;font-family:var(--display);font-weight:700;font-size:1.1rem;background:var(--orange);color:#fff;box-shadow:0 4px 0 color-mix(in srgb,var(--orange) 70%,#000)}
+.btn:active{transform:translateY(3px);box-shadow:0 1px 0 color-mix(in srgb,var(--orange) 70%,#000)}
+.btn.ghost{background:var(--soft);color:var(--ink);box-shadow:0 4px 0 var(--line)}
+.btn[hidden]{display:none}
+
+/* questions */
+.q{border-top:2px dashed var(--line);padding-top:14px;margin-top:14px}
+.q:first-of-type{border-top:0;margin-top:0;padding-top:0}
+.q .stem{font-size:1.2rem;font-weight:600;margin:0 0 10px}
+.opts{display:flex;flex-wrap:wrap;gap:10px}
+.opt{display:flex;align-items:center;gap:10px;background:var(--soft);border:2px solid var(--line);border-radius:14px;padding:8px 14px;font-family:var(--text);font-size:1.15rem;text-align:start}
+.opt .box{width:26px;height:26px;border-radius:7px;border:2px solid var(--orange);display:grid;place-items:center;font-weight:800;flex:none;background:var(--surface)}
+.opt.ok{background:var(--okbg);border-color:var(--teal)}
+.opt.ok .box{background:var(--teal);border-color:var(--teal);color:#fff}
+.opt.bad{background:var(--badbg);border-color:var(--red);animation:shake .4s}
+.opt:disabled{cursor:default}
+@keyframes shake{0%,100%{transform:none}25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+
+/* synonyms */
+.bank{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;background:var(--soft);border-radius:16px;padding:12px;margin-bottom:16px;position:sticky;top:env(safe-area-inset-top,0px);z-index:2}
+.chip{border:2px solid var(--orange);background:var(--surface);border-radius:12px;padding:4px 16px;font-family:var(--text);font-size:1.25rem;font-weight:700;transform:skewX(-8deg)}
+.chip span{display:inline-block;transform:skewX(8deg)}
+.chip.used{opacity:.35;border-style:dashed}
+.chip.bad{animation:shake .4s;border-color:var(--red)}
+.sent{display:block;width:100%;text-align:start;background:none;border:2px solid transparent;border-radius:14px;padding:8px 12px;margin-bottom:8px;font-family:var(--text);font-size:1.2rem;line-height:2.1}
+.sent.active{border-color:var(--orange);background:var(--soft)}
+.sent.solved{border-color:var(--teal);background:var(--okbg)}
+.hl{color:var(--red);font-weight:700}
+.swap{display:inline-block;color:var(--teal);font-weight:700;border-bottom:3px solid var(--teal);padding:0 2px}
+.hint{font-size:.95rem;color:var(--muted);margin:-6px 0 10px}
+
+/* extract grid */
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px}
+.card{background:var(--soft);border-radius:16px;padding:12px 14px}
+.card .stem{font-size:1.15rem;font-weight:600;margin:0 0 8px}
+.card .stem b{color:var(--orange)}
+.card .opts{gap:8px}
+.card .opt{padding:4px 12px;font-size:1.1rem}
+
+/* word map */
+.map{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-areas:"core core" "ant syn" "type type" "sent sent";gap:12px;align-items:stretch;max-width:100%}
+.map>*{min-width:0}
+.core{grid-area:core;font-family:var(--display);font-weight:800;font-size:2.2rem;background:#D9D2F2;color:#2E2357;border-radius:18px;padding:6px 26px;text-align:center}
+.node{background:var(--soft);border:2px solid var(--line);border-radius:18px;padding:10px 12px}
+.node.done{border-color:var(--teal);background:var(--okbg)}
+.node h3{margin:0 0 6px;font-family:var(--display);font-size:1.1rem}
+.node .opts{gap:6px}
+.node .opt{padding:2px 10px;font-size:1.05rem}
+.n-ant{grid-area:ant}.n-syn{grid-area:syn}.n-type{grid-area:type}.n-sent{grid-area:sent}
+.n-sent input{width:100%;min-width:0;font-family:var(--text);font-size:1.1rem;padding:6px 10px;border-radius:10px;border:2px solid var(--line);background:var(--surface);color:var(--ink)}
+.n-sent .row{margin-top:8px}
+.n-sent .btn{font-size:.95rem;padding:4px 14px}
+.msg{font-size:.95rem;margin:6px 0 0;min-height:1.5em}
+.msg.ok{color:var(--teal);font-weight:700}.msg.bad{color:var(--red)}
+@media (max-width:560px){
+  .map{grid-template-columns:minmax(0,1fr);grid-template-areas:"core" "ant" "syn" "type" "sent"}
+  .stop .dot{width:44px;height:44px;font-size:1.15rem}
+  .stop .lbl{font-size:.72rem}
+  .passage p{font-size:1.18rem}
+}
+
+.feedback{margin-top:16px;padding:10px 14px;border-radius:14px;background:var(--okbg);color:var(--teal);font-family:var(--display);font-weight:700;font-size:1.15rem;display:none;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.feedback.show{display:flex;animation:pop .35s ease}
+
+.fill-in{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.fill-in input{flex:1 1 0;min-width:0;width:100%;font-family:var(--text);font-size:1.15rem;padding:4px 10px;border-radius:10px;border:2px solid var(--line);background:var(--surface);color:var(--ink)}
+.fill-in input.ok{border-color:var(--teal);background:var(--okbg)}
+.fill-in input.bad{border-color:var(--red);animation:shake .4s}
+.fill-in .msg{flex-basis:100%;margin:0}
+.btn.small{font-size:.95rem;padding:4px 14px}
+/* welcome & certificate */
+.welcome{text-align:center}
+#nameIn{width:100%;max-width:420px;font-family:var(--text);font-size:1.3rem;text-align:center;padding:8px 12px;border-radius:14px;border:2px solid var(--line);background:var(--surface);color:var(--ink)}
+#nameIn.bad{border-color:var(--red);animation:shake .4s}
+.cert{background:#FFFDF6;color:#1D3557;border-radius:18px;padding:10px;border:3px solid #E9B949;box-shadow:0 6px 24px rgba(0,0,0,.08)}
+.cert-in{border:2px dashed #EF7B3E;border-radius:12px;padding:18px 14px 20px;text-align:center}
+.cert-top{display:flex;justify-content:space-between;font-family:var(--display);font-weight:700;font-size:.9rem;color:#5B6E8C}
+.cert-medal{font-size:3.4rem;line-height:1.2;margin-top:6px}
+.cert-title{font-family:var(--display);font-weight:800;font-size:clamp(1.8rem,7vw,2.4rem);color:#EF7B3E;margin:0}
+.cert-line{font-size:1.15rem;margin:6px 0;color:#1D3557}
+.cert-name{font-family:var(--display);font-weight:800;font-size:clamp(1.7rem,7vw,2.3rem);color:#16A39A;margin:4px 0;border-bottom:3px solid #E9B949;display:inline-block;padding:0 18px;line-height:1.5}
+.cert-stars{font-family:var(--display);font-weight:800;font-size:1.5rem;margin:6px 0}
+.cert-sign{display:flex;flex-direction:column;align-items:flex-start;margin-top:12px;font-family:var(--display)}
+.cert-sign span{font-size:.9rem;color:#5B6E8C}.cert-sign b{font-size:1.2rem}
+.finish .row{margin-top:12px}
+@media print{
+  body{background:#fff}
+  header,.road,.noprint,.burst{display:none!important}
+  .stage{border:0;padding:0}
+  .cert{box-shadow:none}
+}
+/* finish */
+.finish{text-align:center}
+.trophy{font-size:4.5rem;line-height:1.2}
+.bigstars{font-family:var(--display);font-size:2rem;font-weight:800;margin:6px 0}
+.burst{position:fixed;inset:0;pointer-events:none;z-index:20;overflow:hidden}
+.burst i{position:absolute;top:-30px;font-style:normal;font-size:1.6rem;animation:fall 1.8s ease-in forwards}
+@keyframes fall{to{transform:translateY(110vh) rotate(360deg)}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <p class="lesson">الدَّرْسُ الْأَوَّلُ · وَسَائِلُ الِاتِّصَالَاتِ</p>
+    <h1>الْهَاتِفُ الْمَحْمُولُ 📱</h1>
+    <div class="meta">
+      <span>🏫 ابتدائية مثملة</span>
+      <span>👩‍🏫 المعلمة: حصة القرشي</span>
+      <span id="studentChip" hidden>👧 الطالبة: <b id="studentName"></b></span>
+    </div>
+    <div class="stars-total">⭐ <span id="starCount">0</span> / <span id="starMax">15</span></div>
+  </header>
+
+  <nav class="road" id="road" aria-label="المراحل">
+    <div class="fill" id="fill"></div>
+  </nav>
+
+  <!-- الترحيب -->
+  <section class="stage welcome active" data-stage="-1">
+    <div class="trophy">👋</div>
+    <h2>أَهْلًا بِكِ!</h2>
+    <p class="task">اكتبي اسمكِ لتظهر لكِ شهادة الإنجاز في نهاية الدرس.</p>
+    <input id="nameIn" type="text" autocomplete="off" placeholder="الاسم الأول واسم العائلة" aria-label="اسم الطالبة">
+    <p class="msg" id="nameMsg"></p>
+    <div class="row" style="justify-content:center"><button class="btn" id="startBtn">لِنَبْدَأْ الدَّرْسَ</button></div>
+  </section>
+
+  <!-- 0: النص -->
+  <section class="stage" data-stage="0">
+    <h2>أَقْرَأُ النَّصَّ</h2>
+    <p class="task">اقرئي القصة جيدًا، فالمراحل القادمة كلها منها.</p>
+    <div class="passage" id="passage">
+      <p>اصْطَحَبَ الْوَالِدُ ابْنَهُ فَوَّازًا؛ لِزِيَارَةِ جَارِهِمْ فِي الْمُسْتَشْفَى، وَعِنْدَ وُلُوجِهِمَا الْمُسْتَشْفَى رَأَى فَوَّازٌ لَوْحَةً تُشِيرُ إِلَى مَنْعِ اسْتِخْدَامِ الْهَاتِفِ الْمَحْمُولِ، مَكْتُوبًا عَلَيْهَا: <span class="sign">(يُمْنَعُ اسْتِخْدَامُ الْهَاتِفِ الْمَحْمُولِ)</span>.</p>
+      <p>سَأَلَ فَوَّازٌ وَالِدَهُ: لِمَاذَا يُمْنَعُ اسْتِخْدَامُ الْهَاتِفِ الْمَحْمُولِ فِي الْمُسْتَشْفَى يَا أَبِي؟</p>
+      <p><span class="who">الْوَالِدُ وَهُوَ يُغْلِقُ جِهَازَهُ:</span> الْهَاتِفُ الْمَحْمُولُ قَدْ يُؤَثِّرُ عَلَى بَعْضِ الْأَجْهِزَةِ الطِّبِّيَّةِ فِي الْمُسْتَشْفَى يَا بُنَيَّ.</p>
+      <p><span class="who">فَوَّازٌ:</span> حَقًّا يَا أَبِي؟!</p>
+      <p><span class="who">الْوَالِدُ:</span> لَيْسَ هَذَا فَحَسْبُ يَا بُنَيَّ، فَهُنَاكَ أَمَاكِنُ يُحْظَرُ فِيهَا اسْتِخْدَامُ الْهَاتِفِ الْمَحْمُولِ.</p>
+      <p><span class="who">فَوَّازٌ:</span> مِثْلُ مَاذَا يَا أَبِي؟</p>
+      <p><span class="who">الْوَالِدُ:</span> مِثْلُ الطَّائِرَاتِ، فَإِنَّ عَلَيْنَا أَنْ نُغْلِقَ الْهَوَاتِفَ الْمَحْمُولَةَ عِنْدَ صُعُودِنَا إِلَيْهَا.</p>
+      <p>وَأَهَمُّ هَذِهِ الْأَمَاكِنِ الْمَسَاجِدُ (بُيُوتُ اللَّهِ)، فَرَنِينُ الْهَاتِفِ الْمَحْمُولِ يُزْعِجُ الْمُصَلِّينَ وَيَقْطَعُ خُشُوعَهُمْ.</p>
+      <p>إِنَّ الْهَاتِفَ الْمَحْمُولَ يَا بُنَيَّ نِعْمَةٌ مِنَ اللَّهِ -عَزَّ وَجَلَّ- مَنَّ بِهَا عَلَيْنَا، وَبَعْضُنَا يُسِيءُ اسْتِخْدَامَهُ، غَيْرَ مُقَدِّرٍ لِهَذِهِ النِّعْمَةِ.</p>
+    </div>
+    <div class="row">
+      <button class="btn" id="readDone">قَرَأْتُ النَّصَّ، لِنَبْدَأْ!</button>
+    </div>
+  </section>
+
+  <!-- 1: الفهم -->
+  <section class="stage" data-stage="1">
+    <h2>أَفْهَمُ وَأُجِيبُ</h2>
+    <p class="task">أَضَعُ عَلَامَةَ (✓) عَنْ يَمِينِ الْإِجَابَةِ الصَّحِيحَةِ.</p>
+    <div id="mcq"></div>
+    <div class="feedback" id="fb1"><span>أحسنتِ! أنهيتِ مرحلة الفهم 🎉</span><button class="btn" data-next="2">الْمَرْحَلَةُ التَّالِيَةُ</button></div>
+  </section>
+
+  <!-- 2: المرادف -->
+  <section class="stage" data-stage="2">
+    <h2>أُنَمِّي لُغَتِي: الْمُرَادِفُ</h2>
+    <p class="task">أَضَعُ مَكَانَ الْكَلِمَةِ الْمُلَوَّنَةِ كَلِمَةً مُرَادِفَةً لَهَا.</p>
+    <div class="bank" id="bank"></div>
+    <p class="hint">اختاري الجملة، ثم المسي الكلمة المناسبة من الصندوق. انتبهي: كلمة واحدة زائدة!</p>
+    <div id="sents"></div>
+    <div class="feedback" id="fb2"><span>رائع! عرفتِ كل المرادفات 🌟</span><button class="btn" data-next="3">الْمَرْحَلَةُ التَّالِيَةُ</button></div>
+  </section>
+
+  <!-- 3: أستخرج -->
+  <section class="stage" data-stage="3">
+    <h2>أَقْرَأُ النَّصَّ وَأَسْتَخْرِجُ</h2>
+    <p class="task">أَقْرَأُ النَّصَّ وَأَسْتَخْرِجُ مِنْهُ مَا يَأْتِي:</p>
+    <div class="grid" id="extract"></div>
+    <div class="row"><button class="btn ghost" data-peek>👀 أُرَاجِعُ النَّصَّ</button></div>
+    <div class="feedback" id="fb3"><span>ممتاز! استخرجتِ كل الكلمات 💪</span><button class="btn" data-next="4">الْمَرْحَلَةُ الْأَخِيرَةُ</button></div>
+  </section>
+
+  <!-- 4: خريطة المفردة -->
+  <section class="stage" data-stage="4">
+    <h2>أُكْمِلُ خَرِيطَةَ الْمُفْرَدَةِ</h2>
+    <p class="task">أُكْمِلُ الْخَرِيطَةَ حَوْلَ كَلِمَةِ «يُغْلِقُ».</p>
+    <div class="map" id="map">
+      <div class="core">يُغْلِقُ</div>
+    </div>
+    <div class="feedback" id="fb4"><span>أكملتِ الخريطة! 🗺️</span><button class="btn" data-next="5">النَّتِيجَةُ</button></div>
+  </section>
+
+  <!-- 5: النهاية -->
+  <section class="stage finish" data-stage="5">
+    <div class="cert" id="cert">
+      <div class="cert-in">
+        <div class="cert-top"><span>ابتدائية مثملة</span><span id="certDate"></span></div>
+        <div class="cert-medal">🏅</div>
+        <h2 class="cert-title">شَهَادَةُ إِنْجَازٍ</h2>
+        <p class="cert-line">تُمنح هذه الشهادة للطالبة المتميزة</p>
+        <p class="cert-name" id="certName"></p>
+        <p class="cert-line">لإتمامها درس <b>«الهاتف المحمول»</b> من وحدة وسائل الاتصالات بنجاح</p>
+        <div class="cert-stars">⭐ <span id="finalStars">0</span> / 15</div>
+        <p class="cert-line" id="finalMsg"></p>
+        <div class="cert-sign"><span>المعلمة</span><b>حصة القرشي</b></div>
+      </div>
+    </div>
+    <div class="row noprint" style="justify-content:center">
+      <button class="btn" id="saveCert">⬇️ تَحْمِيلُ الشَّهَادَةِ</button>
+      <button class="btn ghost" id="printCert">🖨️ طِبَاعَةٌ</button>
+    </div>
+    <div class="row noprint" style="justify-content:center">
+      <button class="btn" id="restart">أُعِيدُ الدَّرْسَ</button>
+      <button class="btn ghost" data-goto="0">أَقْرَأُ النَّصَّ مَرَّةً أُخْرَى</button>
+    </div>
+  </section>
+</div>
+<div class="burst" id="burst" aria-hidden="true"></div>
+
+<script>
+(function(){
+const STAGES=[{n:"١",l:"النَّصُّ"},{n:"٢",l:"الْفَهْمُ"},{n:"٣",l:"الْمُرَادِفُ"},{n:"٤",l:"أَسْتَخْرِجُ"},{n:"٥",l:"الْخَرِيطَةُ"},{n:"🏆",l:"النِّهَايَةُ"}];
+const KEY="hatif-lesson-v1";
+let state={unlocked:0,current:0,stars:0};
+function save(){}
+const $=s=>document.querySelector(s);
+const strip=t=>t.replace(/[\u064B-\u0652\u0670\u0640.،,]/g,"").replace(/[أإآ]/g,"ا").replace(/ى/g,"ي").replace(/\s+/g," ").trim();
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+
+/* road */
+const road=$("#road");
+STAGES.forEach((s,i)=>{const b=document.createElement("button");b.className="stop";b.dataset.i=i;b.innerHTML=`<span class="dot">${s.n}</span><span class="lbl">${s.l}</span>`;b.onclick=()=>{if(i<=state.unlocked)go(i)};road.appendChild(b)});
+function renderRoad(){
+  document.querySelectorAll(".stop").forEach((b,i)=>{
+    b.className="stop"+(i<state.unlocked?" done":i===state.unlocked?" open":" locked")+(i===state.current?" current":"");
+    b.setAttribute("aria-label",STAGES[i].l+(i>state.unlocked?" (مقفلة)":""));
+  });
+  const w=road.clientWidth-60;$("#fill").style.width=(w*Math.min(state.unlocked,5)/5)+"px";
+  $("#starCount").textContent=state.stars;
+}
+let student="";
+function go(i){
+  state.current=i;save();road.style.visibility=i<0?"hidden":"";
+  document.querySelectorAll(".stage").forEach(s=>s.classList.toggle("active",+s.dataset.stage===i));
+  renderRoad();
+  if(i===5){$("#certName").textContent=student;$("#certDate").textContent=new Date().toLocaleDateString("ar-SA",{year:"numeric",month:"long",day:"numeric"});$("#finalStars").textContent=state.stars;$("#finalMsg").textContent=state.stars>=13?"أداء ممتاز! 🌟":state.stars>=8?"أداء جيد جدًا 👏":"أحسنتِ المحاولة 💪";confetti();}
+  window.scrollTo({top:0,behavior:"smooth"});
+}
+function unlock(i){if(state.unlocked<i){state.unlocked=i;save();renderRoad()}}
+function star(){state.stars++;save();renderRoad()}
+document.addEventListener("click",e=>{
+  const n=e.target.closest("[data-next]");if(n){go(+n.dataset.next)}
+  const g=e.target.closest("[data-goto]");if(g){go(+g.dataset.goto)}
+  const p=e.target.closest("[data-peek]");if(p){const back=state.current;go(0);const b=$("#readDone");b.textContent="الْعَوْدَةُ إِلَى الْمَرْحَلَةِ";b.dataset.back=back}
+});
+window.addEventListener("resize",renderRoad);
+
+/* stage 0 */
+$("#readDone").onclick=function(){
+  if(this.dataset.back){const b=+this.dataset.back;delete this.dataset.back;this.textContent="قَرَأْتُ النَّصَّ، لِنَبْدَأْ!";go(b);return}
+  unlock(1);go(Math.max(1,Math.min(state.current||1,state.unlocked)));
+};
+
+/* generic option set */
+function optionSet(container,options,correct,onDone){
+  let tried=false;const wrap=document.createElement("div");wrap.className="opts";
+  shuffle(options).forEach(o=>{
+    const b=document.createElement("button");b.className="opt";b.innerHTML=`<span class="box"></span><span>${o}</span>`;
+    b.onclick=()=>{
+      if(o===correct){b.classList.add("ok");b.querySelector(".box").textContent="✓";wrap.querySelectorAll(".opt").forEach(x=>x.disabled=true);if(!tried)star();onDone()}
+      else{tried=true;b.classList.remove("bad");void b.offsetWidth;b.classList.add("bad")}
+    };
+    wrap.appendChild(b);
+  });
+  container.appendChild(wrap);
+}
+function textField(container,accepts,onDone){
+  let tried=false,ok=false;
+  const w=document.createElement("div");w.className="fill-in";
+  w.innerHTML=`<input type="text" placeholder=".................." aria-label="اكتب الإجابة"><button class="btn small">تَحَقَّقْ</button><p class="msg"></p>`;
+  const inp=w.querySelector("input"),btn=w.querySelector("button"),m=w.querySelector(".msg");
+  const norm=t=>strip(t).replace(/^ال/,"");
+  const check=()=>{
+    if(ok)return;const v=norm(inp.value);
+    if(!v){m.className="msg bad";m.textContent="اكتبي إجابتكِ أولًا.";return}
+    if(accepts.some(a=>norm(a)===v)){ok=true;inp.disabled=true;btn.hidden=true;inp.classList.add("ok");m.className="msg ok";m.textContent="✓ إجابة صحيحة";if(!tried)star();onDone()}
+    else{tried=true;inp.classList.remove("bad");void inp.offsetWidth;inp.classList.add("bad");m.className="msg bad";m.textContent="حاولي مرة أخرى، وارجعي إلى النص."}
+  };
+  btn.onclick=check;inp.addEventListener("keydown",e=>{if(e.key==="Enter")check()});
+  container.appendChild(w);
+}
+function counter(total,fb,nextStage){let c=0;return()=>{if(++c===total){unlock(nextStage);$(fb).classList.add("show");if(nextStage===5)confetti()}}}
+
+/* stage 1 */
+const MCQ=[
+  {q:"١. مِنَ الْأَمَاكِنِ الَّتِي يُحْظَرُ فِيهَا اسْتِخْدَامُ الْهَاتِفِ الْمَحْمُولِ:",o:["الْمَسَاجِدُ.","الْمُتَنَزَّهَاتُ وَالْحَدَائِقُ."],a:"الْمَسَاجِدُ."},
+  {q:"٢. وَعِنْدَ وُلُوجِهِمَا الْمُسْتَشْفَى رَأَى فَوَّازٌ لَوْحَةً تُشِيرُ إِلَى أَنَّ:",o:["الدُّخُولَ مَمْنُوعٌ.","اسْتِخْدَامَ الْهَاتِفِ الْمَحْمُولِ مَمْنُوعٌ."],a:"اسْتِخْدَامَ الْهَاتِفِ الْمَحْمُولِ مَمْنُوعٌ."}
+];
+const done1=counter(MCQ.length,"#fb1",2);
+MCQ.forEach(m=>{const d=document.createElement("div");d.className="q";d.innerHTML=`<p class="stem">${m.q}</p>`;optionSet(d,m.o,m.a,done1);$("#mcq").appendChild(d)});
+
+/* stage 2 */
+const SYN=[
+  {pre:"رَأَى",parts:["","&nbsp;فَوَّازٌ لَوْحَةً تُشِيرُ إِلَى مَنْعِ اسْتِخْدَامِ الْهَاتِفِ الْمَحْمُولِ."],w:"رَأَى",a:"أَبْصَرَ"},
+  {parts:["لَيْسَ هَذَا ","&nbsp;يَا بُنَيَّ، فَهُنَاكَ أَمَاكِنُ يُحْظَرُ فِيهَا اسْتِخْدَامُ الْهَاتِفِ الْمَحْمُولِ."],w:"فَحَسْبُ",a:"فَقَطْ"},
+  {parts:["لَيْسَ هَذَا فَحَسْبُ يَا بُنَيَّ، فَهُنَاكَ أَمَاكِنُ ","&nbsp;فِيهَا اسْتِخْدَامُ الْهَاتِفِ الْمَحْمُولِ."],w:"يُحْظَرُ",a:"يُمْنَعُ"},
+  {parts:["إِنَّ الْهَاتِفَ الْمَحْمُولَ يَا بُنَيَّ نِعْمَةٌ مِنَ اللَّهِ ","&nbsp;بِهَا عَلَيْنَا."],w:"مَنَّ",a:"أَنْعَمَ"}
+];
+const BANK=["فَقَطْ","طُمَأْنِينَة","يُمْنَعُ","أَبْصَرَ","أَنْعَمَ"];
+let active=0;const solved=new Set();const done2=counter(SYN.length,"#fb2",3);const tried2=new Set();
+const sentsEl=$("#sents");
+SYN.forEach((s,i)=>{const b=document.createElement("button");b.className="sent";b.dataset.i=i;b.innerHTML=`${s.parts[0]}<span class="hl">${s.w}</span>${s.parts[1]}`;b.onclick=()=>{if(!solved.has(i)){active=i;markActive()}};sentsEl.appendChild(b)});
+function markActive(){sentsEl.querySelectorAll(".sent").forEach((b,i)=>b.classList.toggle("active",i===active&&!solved.has(i)))}
+BANK.forEach(w=>{const c=document.createElement("button");c.className="chip";c.innerHTML=`<span>${w}</span>`;
+  c.onclick=()=>{
+    if(c.classList.contains("used")||active==null)return;const s=SYN[active];
+    if(strip(w)===strip(s.a)){
+      const b=sentsEl.children[active];b.classList.add("solved");b.classList.remove("active");
+      b.innerHTML=`${s.parts[0]}<span class="swap">${s.a}</span>${s.parts[1]} <span aria-hidden="true">✓</span>`;
+      c.classList.add("used");solved.add(active);if(!tried2.has(active))star();done2();
+      const nxt=SYN.findIndex((_,k)=>!solved.has(k));active=nxt<0?null:nxt;markActive();
+    }else{tried2.add(active);c.classList.remove("bad");void c.offsetWidth;c.classList.add("bad")}
+  };$("#bank").appendChild(c)});
+markActive();
+
+/* stage 3 */
+const EX=[
+  {s:"كَلِمَةٌ ضِدُّهَا",w:"نُزُول",a:["صعود","صعودنا"]},
+  {s:"كَلِمَةٌ مُفْرَدُهَا",w:"مَكَان",a:["أماكن"]},
+  {s:"كَلِمَةٌ جَمْعُهَا",w:"أَجْهِزَة",a:["جهاز","جهازه"]},
+  {s:"كَلِمَةٌ مُذَكَّرُهَا",w:"طِبِّيّ",a:["طبية"]},
+  {s:"كَلِمَةٌ مُؤَنَّثُهَا",w:"مَحْمُولَة",a:["محمول"]},
+  {s:"كَلِمَةٌ مَعْنَاهَا",w:"دُخُول",a:["ولوج","ولوجهما"]}
+];
+const done3=counter(EX.length,"#fb3",4);
+EX.forEach(x=>{const d=document.createElement("div");d.className="card";d.innerHTML=`<p class="stem">${x.s} (<b>${x.w}</b>)</p>`;textField(d,x.a,done3);$("#extract").appendChild(d)});
+
+/* stage 4 */
+const MAP=[
+  {c:"n-ant",t:"ضِدُّهَا",a:["يفتح","يشغل"]},
+  {c:"n-syn",t:"مُرَادِفُهَا",a:["يقفل","يوصد","يطفئ","يسد","يسكر"]},
+  {c:"n-type",t:"نَوْعُهَا",a:["فعل","فعل مضارع"]}
+];
+const done4=counter(MAP.length+1,"#fb4",5);
+MAP.forEach(m=>{const d=document.createElement("div");d.className="node "+m.c;d.innerHTML=`<h3>${m.t}:</h3>`;textField(d,m.a,()=>{d.classList.add("done");done4()});$("#map").appendChild(d)});
+const sn=document.createElement("div");sn.className="node n-sent";
+sn.innerHTML=`<h3>الْكَلِمَةُ فِي جُمْلَةٍ:</h3><input id="sentIn" type="text" placeholder="اكتبي جملة فيها كلمة «يُغلق»" aria-label="اكتب جملة فيها كلمة يغلق"><div class="row"><button class="btn" id="chk">تَحَقَّقْ</button></div><p class="msg" id="sentMsg"></p>`;
+$("#map").appendChild(sn);
+let sentDone=false;
+$("#chk").onclick=()=>{
+  const v=strip($("#sentIn").value);const m=$("#sentMsg");
+  if(sentDone)return;
+  if(!/يغلق|تغلق|نغلق|اغلق/.test(v)){m.className="msg bad";m.textContent="لم أجد كلمة «يُغلق» في جملتكِ، حاولي مرة أخرى.";return}
+  if(v.split(/\s+/).filter(Boolean).length<3){m.className="msg bad";m.textContent="اكتبي جملة كاملة من ثلاث كلمات أو أكثر.";return}
+  sentDone=true;sn.classList.add("done");m.className="msg ok";m.textContent="جملة جميلة! ✓";done4();
+};
+$("#sentIn").addEventListener("keydown",e=>{if(e.key==="Enter")$("#chk").click()});
+
+/* welcome */
+function startLesson(){
+  const v=$("#nameIn").value.replace(/\s+/g," ").trim();const m=$("#nameMsg");
+  if(v.split(" ").filter(Boolean).length<2){m.className="msg bad";m.textContent="اكتبي اسمكِ الأول واسم العائلة.";$("#nameIn").classList.remove("bad");void $("#nameIn").offsetWidth;$("#nameIn").classList.add("bad");return}
+  student=v;$("#studentName").textContent=v;$("#studentChip").hidden=false;go(0);
+}
+$("#startBtn").onclick=startLesson;
+$("#nameIn").addEventListener("keydown",e=>{if(e.key==="Enter")startLesson()});
+
+/* certificate */
+$("#printCert").onclick=()=>window.print();
+$("#saveCert").onclick=async()=>{
+  try{await document.fonts.ready}catch(e){}
+  const W=1600,H=1130,c=document.createElement("canvas");c.width=W;c.height=H;const x=c.getContext("2d");
+  const D='"Baloo Bhaijaan 2","Noto Naskh Arabic",Tahoma,sans-serif',T='"Noto Naskh Arabic",Tahoma,serif';
+  x.fillStyle="#FFFDF6";x.fillRect(0,0,W,H);
+  x.strokeStyle="#E9B949";x.lineWidth=14;x.strokeRect(30,30,W-60,H-60);
+  x.setLineDash([16,12]);x.strokeStyle="#EF7B3E";x.lineWidth=4;x.strokeRect(62,62,W-124,H-124);x.setLineDash([]);
+  x.direction="rtl";x.textAlign="center";x.textBaseline="middle";
+  const t=(s,y,f,col)=>{x.font=f;x.fillStyle=col;x.fillText(s,W/2,y)};
+  x.textAlign="right";x.font=`700 30px ${D}`;x.fillStyle="#5B6E8C";x.fillText("ابتدائية مثملة",W-110,120);
+  x.textAlign="left";x.fillText($("#certDate").textContent,110,120);x.textAlign="center";
+  t("🏅",230,"110px serif","#000");
+  t("شَهَادَةُ إِنْجَازٍ",370,`800 96px ${D}`,"#EF7B3E");
+  t("تُمنح هذه الشهادة للطالبة المتميزة",480,`600 42px ${T}`,"#1D3557");
+  t(student,590,`800 88px ${D}`,"#16A39A");
+  x.font=`800 88px ${D}`;const nw=Math.min(x.measureText(student).width+80,W-300);
+  x.fillStyle="#E9B949";x.fillRect(W/2-nw/2,650,nw,6);
+  t("لإتمامها درس «الهاتف المحمول» من وحدة وسائل الاتصالات بنجاح",730,`600 42px ${T}`,"#1D3557");
+  t(`⭐ ${state.stars} / 15   —   ${$("#finalMsg").textContent}`,830,`800 48px ${D}`,"#1D3557");
+  x.textAlign="left";x.font=`700 30px ${D}`;x.fillStyle="#5B6E8C";x.fillText("المعلمة",130,950);
+  x.font=`800 42px ${D}`;x.fillStyle="#1D3557";x.fillText("حصة القرشي",130,1005);
+  const a=document.createElement("a");a.download=`شهادة إنجاز - ${student}.png`;a.href=c.toDataURL("image/png");document.body.appendChild(a);a.click();a.remove();
+};
+
+/* restart & confetti */
+$("#restart").onclick=()=>location.reload();
+function confetti(){
+  if(matchMedia("(prefers-reduced-motion: reduce)").matches)return;
+  const b=$("#burst");const em=["⭐","🎉","📱","✨","🌟"];
+  for(let i=0;i<24;i++){const s=document.createElement("i");s.textContent=em[i%em.length];s.style.left=Math.random()*100+"%";s.style.animationDelay=Math.random()*.6+"s";b.appendChild(s);setTimeout(()=>s.remove(),2600)}
+}
+
+go(-1);
+})();
+</script>
+</body>
+</html>
