@@ -162,7 +162,7 @@ header h1{font-family:var(--display);font-weight:800;font-size:clamp(1.9rem,7vw,
     <h1>أَخْلَاقُ الْمُسْلِمِ 🤝</h1>
     <div class="meta">
       <span>🏫 ابتدائية مثملة</span>
-      <span>👩‍🏫 المعلمة: حصة القرشي</span>
+      <span>👩‍🏫 المعلمة: حصه القرشي</span>
       <span id="studentChip" hidden>👧 الطالبة: <b id="studentName"></b></span>
     </div>
   </header>
@@ -492,7 +492,7 @@ function buildLesson(l){
     <p class="cert-line">تُمنح هذه الشهادة للطالبة المتميزة</p><p class="cert-name cname"></p>
     <p class="cert-line">لإتمامها درس <b>«${l.plain}»</b> من وحدة أخلاق المسلم بنجاح</p>
     <div class="cert-stars">⭐ <span class="cstars"></span></div><p class="cert-line cmsg"></p>
-    <div class="cert-sign"><span>المعلمة</span><b>حصة القرشي</b></div></div></div>
+    <div class="cert-sign"><span>المعلمة</span><b>حصه القرشي</b></div></div></div>
     <div class="row noprint" style="justify-content:center"><button class="btn csave">⬇️ تَحْمِيلُ الشَّهَادَةِ</button><button class="btn ghost cprint">🖨️ طِبَاعَةٌ</button></div>
     <div class="row noprint" style="justify-content:center"><button class="btn ghost cmenu">📚 الدُّرُوسُ</button></div>`;
   c.querySelector(".cprint").onclick=()=>window.print();
@@ -613,7 +613,7 @@ async function saveCert(l){
   t(student,590,`800 88px ${D}`,"#1E9C8E");x.font=`800 88px ${D}`;const nw=Math.min(x.measureText(student).width+80,W-300);x.fillStyle="#E9B949";x.fillRect(W/2-nw/2,650,nw,6);
   t(`لإتمامها درس «${l.plain}» من وحدة أخلاق المسلم بنجاح`,730,`600 42px ${T}`,"#2A2140");
   t(`⭐ ${p.stars} / ${p.max}   —   ${grade(p)}`,830,`800 48px ${D}`,"#2A2140");
-  x.textAlign="left";x.font=`700 30px ${D}`;x.fillStyle="#6E6480";x.fillText("المعلمة",130,950);x.font=`800 42px ${D}`;x.fillStyle="#2A2140";x.fillText("حصة القرشي",130,1005);
+  x.textAlign="left";x.font=`700 30px ${D}`;x.fillStyle="#6E6480";x.fillText("المعلمة",130,950);x.font=`800 42px ${D}`;x.fillStyle="#2A2140";x.fillText("حصه القرشي",130,1005);
   const a=document.createElement("a");a.download=`شهادة ${l.plain} - ${student}.png`;a.href=c.toDataURL("image/png");document.body.appendChild(a);a.click();a.remove();
 }
 function confetti(){if(matchMedia("(prefers-reduced-motion: reduce)").matches)return;const b=$("#burst");const em=["⭐","🎉","🌱","✨","🌟"];
