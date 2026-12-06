@@ -423,7 +423,7 @@ function showWelcome(){
   $("#startBtn").onclick=go;$("#nameIn").addEventListener("keydown",e=>{if(e.key==="Enter")go()});
 }
 function showMenu(){
-  cur=null;$("#topbar").hidden=true;road.hidden=true;view.innerHTML="";
+  cur=null;$("#studentChip").hidden=false;$("#topbar").hidden=true;road.hidden=true;view.innerHTML="";
   const s=el("section","stage");s.innerHTML=`<h2>اخْتَارِي الدَّرْسَ</h2><p class="task">كل درس له مراحله، وفي نهايته شهادة إنجاز باسمكِ.</p>`;
   const g=el("div","lessons");
   LESSONS.forEach(l=>{const p=prog[l.id];const b=el("button","lcard"+(p.done?" done":""));b.style.setProperty("--c",l.color);
@@ -436,7 +436,7 @@ $("#backBtn").onclick=showMenu;
 
 let stagesEls=[];
 function openLesson(l){
-  cur=l;const p=prog[l.id];
+  cur=l;$("#studentChip").hidden=true;const p=prog[l.id];
   if(!p.built){buildLesson(l);p.built=true}
   stagesEls=l._els;
   $("#topbar").hidden=false;road.hidden=false;
@@ -503,7 +503,7 @@ function buildLesson(l){
 function grade(p){return p.stars>=p.max*0.85?"أداء ممتاز! 🌟":p.stars>=p.max*0.6?"أداء جيد جدًا 👏":"أحسنتِ المحاولة 💪"}
 function fillCert(){
   const p=prog[cur.id],c=stagesEls[stagesEls.length-1];
-  c.querySelector(".cname").textContent=student;
+  c.querySelector(".cname").hidden=true;
   c.querySelector(".cdate").textContent=new Date().toLocaleDateString("ar-SA",{year:"numeric",month:"long",day:"numeric"});
   c.querySelector(".cstars").textContent=p.stars;
   c.querySelector(".cert-stars").innerHTML=`⭐ <span class="cstars">${p.stars}</span> / ${p.max}`;
@@ -610,11 +610,11 @@ async function saveCert(l){
   x.textAlign="left";x.fillText(new Date().toLocaleDateString("ar-SA",{year:"numeric",month:"long",day:"numeric"}),110,120);
   t("🏅",230,"110px serif","#000");t("شَهَادَةُ إِنْجَازٍ",370,`800 96px ${D}`,"#E9663A");
   t("تُمنح هذه الشهادة للطالبة المتميزة",480,`600 42px ${T}`,"#2A2140");
-  t(student,590,`800 88px ${D}`,"#1E9C8E");x.font=`800 88px ${D}`;const nw=Math.min(x.measureText(student).width+80,W-300);x.fillStyle="#E9B949";x.fillRect(W/2-nw/2,650,nw,6);
+  
   t(`لإتمامها درس «${l.plain}» من وحدة أخلاق المسلم بنجاح`,730,`600 42px ${T}`,"#2A2140");
   t(`⭐ ${p.stars} / ${p.max}   —   ${grade(p)}`,830,`800 48px ${D}`,"#2A2140");
   x.textAlign="left";x.font=`700 30px ${D}`;x.fillStyle="#6E6480";x.fillText("المعلمة",130,950);x.font=`800 42px ${D}`;x.fillStyle="#2A2140";x.fillText("حصه القرشي",130,1005);
-  const a=document.createElement("a");a.download=`شهادة ${l.plain} - ${student}.png`;a.href=c.toDataURL("image/png");document.body.appendChild(a);a.click();a.remove();
+  const a=document.createElement("a");a.download=`شهادة ${l.plain}.png`;a.href=c.toDataURL("image/png");document.body.appendChild(a);a.click();a.remove();
 }
 function confetti(){if(matchMedia("(prefers-reduced-motion: reduce)").matches)return;const b=$("#burst");const em=["⭐","🎉","🌱","✨","🌟"];
   for(let i=0;i<22;i++){const s=el("i");s.textContent=em[i%em.length];s.style.left=Math.random()*100+"%";s.style.animationDelay=Math.random()*.6+"s";b.appendChild(s);setTimeout(()=>s.remove(),2600)}}
