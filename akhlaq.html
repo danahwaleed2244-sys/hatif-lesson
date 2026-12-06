@@ -403,7 +403,7 @@ const LESSONS=[
 ];
 
 /* ================= STATE ================= */
-let student="";
+let student="سما الغريبي";
 const prog={}; // id -> {unlocked, stars, max, done}
 LESSONS.forEach(l=>prog[l.id]={unlocked:0,stars:0,max:0,done:false,built:false});
 let cur=null,curStage=0;
@@ -619,7 +619,7 @@ async function saveCert(l){
 function confetti(){if(matchMedia("(prefers-reduced-motion: reduce)").matches)return;const b=$("#burst");const em=["⭐","🎉","🌱","✨","🌟"];
   for(let i=0;i<22;i++){const s=el("i");s.textContent=em[i%em.length];s.style.left=Math.random()*100+"%";s.style.animationDelay=Math.random()*.6+"s";b.appendChild(s);setTimeout(()=>s.remove(),2600)}}
 
-showWelcome();
+$("#studentName").textContent=student;$("#studentChip").hidden=false;showMenu();
 })();
 </script>
 </body>
