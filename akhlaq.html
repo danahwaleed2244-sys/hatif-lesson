@@ -1,0 +1,626 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>أخلاق المسلم – الوحدة الثالثة</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+Bhaijaan+2:wght@500;700;800&family=Noto+Naskh+Arabic:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#FBF1EA; --surface:#FFFFFF; --ink:#2A2140; --muted:#6E6480;
+  --orange:#E9663A; --teal:#1E9C8E; --rose:#E3A897; --blue:#1F6FB2; --red:#D9434B;
+  --line:#EED9CC; --soft:#FFF7F2; --okbg:#E2F5F1; --badbg:#FCE9EA;
+  --display:"Baloo Bhaijaan 2","Noto Naskh Arabic",Tahoma,sans-serif;
+  --text:"Noto Naskh Arabic","Traditional Arabic",Tahoma,serif;
+  color-scheme:light;box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#1C1626;--surface:#271F35;--ink:#F3EDF8;--muted:#B7ABC8;--line:#3D3150;--soft:#2F2640;--okbg:#173A36;--badbg:#45212A;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#1C1626;--surface:#271F35;--ink:#F3EDF8;--muted:#B7ABC8;--line:#3D3150;--soft:#2F2640;--okbg:#173A36;--badbg:#45212A;color-scheme:dark}
+*,*::before,*::after{box-sizing:inherit}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--text);line-height:1.9;-webkit-tap-highlight-color:transparent}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible,input:focus-visible{outline:3px solid var(--orange);outline-offset:2px}
+.wrap{max-width:780px;margin:0 auto;padding:16px 16px 48px}
+header{text-align:center;padding:6px 0 2px}
+header .unit{font-family:var(--display);color:var(--orange);font-weight:700;font-size:1rem;margin:0}
+header h1{font-family:var(--display);font-weight:800;font-size:clamp(1.9rem,7vw,2.7rem);line-height:1.25;margin:0}
+.meta{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 10px;margin:8px 0 4px;font-family:var(--display);font-weight:700;font-size:.95rem}
+.meta span{background:var(--soft);border:2px solid var(--line);border-radius:12px;padding:0 12px}
+.topbar{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:10px 0 0}
+.stars-total{display:inline-flex;align-items:center;gap:6px;font-family:var(--display);font-weight:700;background:var(--surface);border:2px solid var(--line);border-radius:999px;padding:2px 14px}
+.back{border:2px solid var(--line);background:var(--surface);border-radius:999px;padding:2px 14px;font-family:var(--display);font-weight:700}
+[hidden]{display:none!important}
+
+/* lessons menu */
+.lessons{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px;margin-top:14px}
+.lcard{text-align:start;border:3px solid var(--line);background:var(--surface);border-radius:22px;padding:16px 18px;display:flex;flex-direction:column;gap:4px;position:relative;overflow:hidden}
+.lcard::after{content:"";position:absolute;inset:auto -30px -30px auto;width:110px;height:110px;border-radius:50%;background:var(--c);opacity:.18}
+.lcard .num{font-family:var(--display);font-weight:700;color:var(--c);font-size:1rem}
+.lcard .ttl{font-family:var(--display);font-weight:800;font-size:2rem;line-height:1.3}
+.lcard .sub{color:var(--muted);font-size:1rem}
+.lcard .st{font-family:var(--display);font-weight:700;margin-top:6px}
+.lcard.done{border-color:var(--teal)}
+
+/* road */
+.road{position:relative;display:flex;justify-content:space-between;align-items:center;margin:16px 0 20px;padding:0 4px}
+.road::before{content:"";position:absolute;inset:50% 26px auto;height:7px;transform:translateY(-50%);background:repeating-linear-gradient(90deg,var(--line) 0 12px,transparent 12px 20px);border-radius:8px}
+.road .fill{position:absolute;right:26px;top:50%;height:7px;transform:translateY(-50%);background:var(--teal);border-radius:8px;transition:width .5s ease}
+.stop{position:relative;z-index:1;display:flex;flex-direction:column;align-items:center;gap:3px;background:none;border:0;padding:0;font-family:var(--display)}
+.stop .dot{width:48px;height:48px;border-radius:50%;display:grid;place-items:center;font-size:1.25rem;font-weight:800;background:var(--surface);border:3px solid var(--line);color:var(--muted)}
+.stop .lbl{font-size:.75rem;font-weight:700;color:var(--muted);white-space:nowrap}
+.stop.open .dot{border-color:var(--orange);color:var(--orange)}
+.stop.done .dot{background:var(--teal);border-color:var(--teal);color:#fff}
+.stop.current .dot{transform:scale(1.12);box-shadow:0 0 0 5px color-mix(in srgb,var(--orange) 25%,transparent)}
+.stop.current .lbl{color:var(--ink)}
+.stop.locked{cursor:not-allowed;opacity:.55}
+
+.stage{background:var(--surface);border:2px solid var(--line);border-radius:22px;padding:20px 18px 22px;animation:pop .35s ease}
+@keyframes pop{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.stage h2{font-family:var(--display);font-weight:800;font-size:1.5rem;margin:0 0 2px;line-height:1.4}
+.stage .task{margin:0 0 14px;color:var(--muted);font-size:1.05rem}
+.sec{border-top:2px dashed var(--line);margin-top:18px;padding-top:14px}
+.sec:first-of-type{border-top:0;margin-top:0;padding-top:0}
+.sec h3{font-family:var(--display);font-size:1.2rem;margin:0 0 10px;color:var(--blue)}
+
+.passage p{font-size:1.28rem;line-height:2.25;margin:0 0 10px}
+.who{font-weight:700;color:var(--orange)}
+.ayah{color:#1E8A4C;font-weight:700}
+.hadith{color:var(--blue);font-weight:700}
+.row{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+.btn{border:0;border-radius:14px;padding:10px 20px;font-family:var(--display);font-weight:700;font-size:1.1rem;background:var(--orange);color:#fff;box-shadow:0 4px 0 color-mix(in srgb,var(--orange) 70%,#000)}
+.btn:active{transform:translateY(3px);box-shadow:0 1px 0 color-mix(in srgb,var(--orange) 70%,#000)}
+.btn.ghost{background:var(--soft);color:var(--ink);box-shadow:0 4px 0 var(--line)}
+.btn.small{font-size:.95rem;padding:4px 14px}
+
+/* oral */
+.oral{display:flex;flex-direction:column;gap:8px}
+.oq{background:var(--soft);border-radius:14px;padding:8px 12px}
+.oq .q{font-size:1.15rem;font-weight:600;display:flex;justify-content:space-between;gap:10px;align-items:flex-start}
+.oq .a{margin:6px 0 0;color:var(--teal);font-weight:600}
+.oq button{flex:none;border:2px solid var(--line);background:var(--surface);border-radius:10px;font-family:var(--display);font-weight:700;font-size:.85rem;padding:0 10px}
+
+/* items */
+.item{background:var(--soft);border-radius:16px;padding:10px 14px;margin-bottom:10px}
+.item.done{background:var(--okbg)}
+.stem{font-size:1.18rem;font-weight:600;margin:0 0 8px}
+.stem b{color:var(--orange)}
+.hl{color:var(--red);font-weight:700}
+.opts{display:flex;flex-wrap:wrap;gap:8px}
+.opt{display:flex;align-items:center;gap:8px;background:var(--surface);border:2px solid var(--line);border-radius:14px;padding:4px 12px;font-family:var(--text);font-size:1.12rem;text-align:start}
+.opt .box{width:24px;height:24px;border-radius:7px;border:2px solid var(--orange);display:grid;place-items:center;font-weight:800;flex:none}
+.opt.ok{background:var(--okbg);border-color:var(--teal)}
+.opt.ok .box{background:var(--teal);border-color:var(--teal);color:#fff}
+.opt.bad{background:var(--badbg);border-color:var(--red);animation:shake .4s}
+.opt:disabled{cursor:default}
+@keyframes shake{0%,100%{transform:none}25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+.fill-in{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.fill-in input,.big-in{flex:1 1 0;min-width:0;width:100%;font-family:var(--text);font-size:1.15rem;padding:4px 10px;border-radius:10px;border:2px solid var(--line);background:var(--surface);color:var(--ink)}
+.fill-in input.ok{border-color:var(--teal);background:var(--okbg)}
+.fill-in input.bad,.big-in.bad{border-color:var(--red);animation:shake .4s}
+.msg{font-size:.95rem;margin:4px 0 0;min-height:1.4em;flex-basis:100%}
+.msg.ok{color:var(--teal);font-weight:700}.msg.bad{color:var(--red)}
+.msg button{border:0;background:none;color:var(--blue);text-decoration:underline;font-size:.95rem;padding:0 4px}
+.triple{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.triple .fill-in{flex-direction:column;align-items:stretch}
+.triple .fill-in .btn{align-self:flex-start}
+@media (max-width:520px){.triple{grid-template-columns:minmax(0,1fr)}}
+
+/* match table */
+.bank{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;background:var(--soft);border-radius:16px;padding:10px;margin-bottom:12px}
+.tile{border:2px solid var(--orange);background:var(--surface);border-radius:12px;padding:4px 12px;font-family:var(--text);font-size:1.02rem;font-weight:600;text-align:start;max-width:100%}
+.tile.sel{background:var(--orange);color:#fff}
+.tile.bad{animation:shake .4s;border-color:var(--red)}
+.slots{display:grid;gap:8px}
+.slot{display:grid;grid-template-columns:minmax(0,38%) minmax(0,1fr);gap:8px;align-items:stretch}
+.slot .lab{background:var(--blue);color:#fff;border-radius:12px;padding:6px 10px;font-weight:700;font-size:1rem;display:flex;align-items:center}
+.slot .drop{border:2px dashed var(--line);border-radius:12px;padding:6px 10px;background:var(--surface);text-align:start;font-family:var(--text);font-size:1.02rem;min-height:48px;color:var(--muted)}
+.slot .drop.ok{border-style:solid;border-color:var(--teal);background:var(--okbg);color:var(--ink);font-weight:600}
+.slot .drop.bad{animation:shake .4s;border-color:var(--red)}
+@media (max-width:520px){.slot{grid-template-columns:minmax(0,1fr)}}
+
+/* word map */
+.map{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.map>*{min-width:0}
+.core{grid-column:1/-1;font-family:var(--display);font-weight:800;font-size:2.2rem;background:#F6D9A8;color:#5A3A12;border-radius:999px;padding:4px 26px;text-align:center;justify-self:center;min-width:220px}
+.map .wide{grid-column:1/-1}
+.map .item{margin:0;border:2px solid var(--line)}
+.map .item.done{border-color:var(--teal)}
+@media (max-width:520px){.map{grid-template-columns:minmax(0,1fr)}}
+
+.feedback{margin-top:16px;padding:10px 14px;border-radius:14px;background:var(--okbg);color:var(--teal);font-family:var(--display);font-weight:700;font-size:1.15rem;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;animation:pop .35s ease}
+
+/* welcome & certificate */
+.center{text-align:center}
+#nameIn{width:100%;max-width:420px;font-family:var(--text);font-size:1.3rem;text-align:center;padding:8px 12px;border-radius:14px;border:2px solid var(--line);background:var(--surface);color:var(--ink)}
+.big-emoji{font-size:4rem;line-height:1.2}
+.cert{background:#FFFDF6;color:#2A2140;border-radius:18px;padding:10px;border:3px solid #E9B949}
+.cert-in{border:2px dashed #E9663A;border-radius:12px;padding:18px 14px 20px;text-align:center}
+.cert-top{display:flex;justify-content:space-between;font-family:var(--display);font-weight:700;font-size:.9rem;color:#6E6480}
+.cert-medal{font-size:3.2rem;line-height:1.2;margin-top:6px}
+.cert-title{font-family:var(--display);font-weight:800;font-size:clamp(1.8rem,7vw,2.4rem);color:#E9663A;margin:0}
+.cert-line{font-size:1.12rem;margin:6px 0;color:#2A2140}
+.cert-name{font-family:var(--display);font-weight:800;font-size:clamp(1.7rem,7vw,2.3rem);color:#1E9C8E;margin:4px 0;border-bottom:3px solid #E9B949;display:inline-block;padding:0 18px;line-height:1.5}
+.cert-stars{font-family:var(--display);font-weight:800;font-size:1.5rem;margin:6px 0}
+.cert-sign{display:flex;flex-direction:column;align-items:flex-start;margin-top:12px;font-family:var(--display)}
+.cert-sign span{font-size:.9rem;color:#6E6480}.cert-sign b{font-size:1.2rem}
+@media print{body{background:#fff}header,.topbar,.road,.noprint,.burst{display:none!important}.stage{border:0;padding:0}}
+.burst{position:fixed;inset:0;pointer-events:none;z-index:20;overflow:hidden}
+.burst i{position:absolute;top:-30px;font-style:normal;font-size:1.6rem;animation:fall 1.8s ease-in forwards}
+@keyframes fall{to{transform:translateY(110vh) rotate(360deg)}}
+@media (max-width:560px){.stop .dot{width:38px;height:38px;font-size:1rem}.stop .lbl{font-size:.62rem}.passage p{font-size:1.16rem}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <p class="unit">الْوَحْدَةُ الثَّالِثَةُ</p>
+    <h1>أَخْلَاقُ الْمُسْلِمِ 🤝</h1>
+    <div class="meta">
+      <span>🏫 ابتدائية مثملة</span>
+      <span>👩‍🏫 المعلمة: حصة القرشي</span>
+      <span id="studentChip" hidden>👧 الطالبة: <b id="studentName"></b></span>
+    </div>
+  </header>
+  <div class="topbar" id="topbar" hidden>
+    <button class="back" id="backBtn">→ الدُّرُوسُ</button>
+    <div class="stars-total">⭐ <span id="starCount">0</span> / <span id="starMax">0</span></div>
+  </div>
+  <nav class="road" id="road" aria-label="المراحل" hidden><div class="fill" id="fill"></div></nav>
+  <main id="view"></main>
+</div>
+<div class="burst" id="burst" aria-hidden="true"></div>
+
+<script>
+(function(){
+const $=s=>document.querySelector(s);
+const el=(tag,cls,html)=>{const e=document.createElement(tag);if(cls)e.className=cls;if(html!=null)e.innerHTML=html;return e};
+const DIAC=/[ً-ْٰـ]/g;
+const norm=t=>(t||"").replace(DIAC,"").replace(/[.،,؛;:؟?!«»()\-ـ"']/g," ").replace(/[أإآٱ]/g,"ا").replace(/ى/g,"ي").replace(/ة/g,"ه").replace(/\s+/g," ").trim();
+const noAl=t=>t.split(" ").map(w=>w.replace(/^(و|ف)?ال(?=..)/,"")).join(" ");
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+
+/* ================= LESSON DATA ================= */
+const L1_TEXT=[
+`فِي يَوْمِ الْبِيئَةِ الْعَالَمِيِّ، طَلَبَ الْمُعَلِّمُ مِنْ تَلَامِيذِهِ الْمُشَارَكَةَ بِاقْتِرَاحَاتٍ يُحَافِظُونَ بِهَا عَلَى بِيئَةِ الْمَدْرَسَةِ.`,
+`أَخَذَ التَّلَامِيذُ يُفَكِّرُونَ، وَيَتَشَاوَرُونَ فِيمَا بَيْنَهُمْ، <span class="who">فَقَالَ فَوَّازٌ:</span> فِي الْمَدْرَسَةِ سَاحَةٌ وَاسِعَةٌ، لِمَ لَا نَزْرَعُهَا لِتُصْبِحَ حَدِيقَةً؟`,
+`<span class="who">رَدَّ حَازِمٌ:</span> السَّاحَةُ وَاسِعَةٌ، وَنَحْنُ صِغَارٌ، فَكَيْفَ يُمْكِنُنَا أَنْ نَزْرَعَهَا؟`,
+`<span class="who">أَجَابَ فَوَّازٌ:</span> لَا تَقْلَقْ يَا حَازِمُ، فَبِالتَّعَاوُنِ نَجْتَازُ الصُّعُوبَاتِ، وَنُحَقِّقُ الْغَايَاتِ.`,
+`<span class="who">قَالَ الْمُعَلِّمُ:</span> أَحْسَنْتَ يَا فَوَّازُ، فَالتَّعَاوُنُ خُلُقُ الْمُسْلِمِ، وَقَدْ أَمَرَنَا اللَّهُ تَعَالَى بِهِ فِي قَوْلِهِ تَعَالَى: <span class="ayah">﴿وَتَعَاوَنُوا عَلَى الْبِرِّ وَالتَّقْوَىٰ ۖ وَلَا تَعَاوَنُوا عَلَى الْإِثْمِ وَالْعُدْوَانِ﴾</span> [المائدة: ٢].`,
+`وَفِي الْيَوْمِ التَّالِي قَسَّمَ الْمُعَلِّمُ التَّلَامِيذَ مَجْمُوعَاتٍ، وَخَصَّ كُلَّ مَجْمُوعَةٍ بِعَمَلٍ يَتَعَاوَنُ أَفْرَادُهَا عَلَى إِنْجَازِهِ؛ مَجْمُوعَةٌ تُنَظِّفُ السَّاحَةَ، وَثَانِيَةٌ تَحْفِرُ الْحُفَرَ، وَثَالِثَةٌ تَغْرِسُ الشَّتَلَاتِ، وَرَابِعَةٌ تَسْقِيهَا بِالْمَاءِ.`,
+`أَحْضَرَ الْمُعَلِّمُ الشَّتَلَاتِ، وَوَفَّرَ لِلْمَجْمُوعَاتِ أَدَوَاتِ الزِّرَاعَةِ، فَأَخَذَتِ الْمَجْمُوعَاتُ تَعْمَلُ بِجِدٍّ وَنَشَاطٍ، وَمَا إِنْ شَارَفَ الْيَوْمُ الدِّرَاسِيُّ عَلَى الِانْتِهَاءِ حَتَّى كَانَتِ السَّاحَةُ حَدِيقَةً خَضْرَاءَ.`,
+`دَهِشَ فَوَّازٌ مِنْ جَمَالِ الْحَدِيقَةِ، <span class="who">وَقَالَ:</span> مَا أَجْمَلَ الْحَدِيقَةَ! اسْتَطَعْنَا أَنْ نُحَوِّلَ سَاحَةَ الْمَدْرَسَةِ إِلَى حَدِيقَةٍ غَنَّاءَ فِي وَقْتٍ قَصِيرٍ، وَبِجُهْدٍ قَلِيلٍ.`,
+`<span class="who">قَالَ الْمُعَلِّمُ:</span> إِنَّ التَّعَاوُنَ ثَمَرَةٌ مِنْ ثَمَرَاتِ الْإِيمَانِ، يَزِيدُ التَّرَابُطَ فِي الْمُجْتَمَعِ، وَيُشِيعُ الْمَحَبَّةَ وَالْمَوَدَّةَ بَيْنَ النَّاسِ.`
+];
+const L2_TEXT=[
+`قَرَّرَ فَوَّازٌ شِرَاءَ كِتَابٍ مُفِيدٍ مُسْتَثْمِرًا نُقُودًا كَانَ قَدْ جَمَعَهَا فِي حَصَّالَتِهِ الصَّغِيرَةِ.`,
+`طَلَبَ فَوَّازٌ مِنْ وَالِدِهِ أَنْ يَصْطَحِبَهُ إِلَى الْمَكْتَبَةِ؛ لِشِرَاءِ الْكِتَابِ، وَبَعْدَ فَرَاغِهِ مِنَ الْوَاجِبَاتِ الْمَنْزِلِيَّةِ ذَهَبَ مَعَ وَالِدِهِ إِلَى الْمَكْتَبَةِ، وَأَخَذَا يَتَجَوَّلَانِ فِيهَا وَيُطَالِعَانِ أَبْرَزَ عَنَاوِينِ مُحْتَوَيَاتِهَا مِنْ كُتُبٍ وَقِصَصٍ.`,
+`تَوَقَّفَ فَوَّازٌ عِنْدَ قِصَّةٍ عُنْوَانُهَا (الْإِيثَارُ)، <span class="who">فَسَأَلَ وَالِدَهُ:</span> مَا مَعْنَى الْإِيثَارِ يَا أَبِي؟`,
+`<span class="who">رَدَّ الْوَالِدُ:</span> اشْتَرِ الْقِصَّةَ، وَاقْرَأْهَا؛ لِتَعْرِفَ مَعْنَى الْإِيثَارِ.`,
+`اشْتَرَى فَوَّازٌ الْقِصَّةَ، وَعَادَ إِلَى الْبَيْتِ مُشْتَاقًا لِقِرَاءَتِهَا.`,
+`وَفِي الْقِصَّةِ قَرَأَ كَيْفَ آثَرَتْ أُمُّ الْمُؤْمِنِينَ عَائِشَةُ -رَضِيَ اللَّهُ عَنْهَا- الْمَرْأَةَ الْفَقِيرَةَ وَابْنَتَيْهَا عَلَى نَفْسِهَا، وَكَيْفَ آثَرَتِ الْأُمُّ ابْنَتَيْهَا عَلَى نَفْسِهَا.`,
+`وَفِي الْمَسَاءِ قَدِمَ الْوَالِدُ مِنْ عَمَلِهِ <span class="who">وَسَأَلَ فَوَّازًا:</span> هَلْ قَرَأْتَ الْقِصَّةَ، وَعَرَفْتَ مَعْنَى الْإِيثَارِ؟`,
+`<span class="who">قَالَ فَوَّازٌ:</span> نَعَمْ يَا أَبِي، وَالْقِصَّةُ هِيَ الَّتِي عَرَّفَتْنِي إِيَّاهُ:`,
+`سَمِعَتْ أُمُّ الْمُؤْمِنِينَ عَائِشَةُ -رَضِيَ اللَّهُ عَنْهَا- طَرَقَاتٍ عَلَى الْبَابِ، فَلَمَّا نَظَرَتْ، وَجَدَتِ امْرَأَةً مِسْكِينَةً، وَمَعَهَا ابْنَتَاهَا الصَّغِيرَتَانِ، وَطَلَبَتِ الْمَرْأَةُ مِنْهَا طَعَامًا، وَلَمْ يَكُنْ فِي بَيْتِ أُمِّ الْمُؤْمِنِينَ عَائِشَةَ -رَضِيَ اللَّهُ عَنْهَا- فِي هَذَا الْيَوْمِ إِلَّا ثَلَاثُ تَمَرَاتٍ، فَأَحْضَرَتْهَا، وَأَعْطَتْهَا الْمَرْأَةَ.`,
+`أَخَذَتِ الْمَرْأَةُ التَّمَرَاتِ، وَأَعْطَتْ كُلَّ بِنْتٍ تَمْرَةً، وَأَخَذَتْ هِيَ التَّمْرَةَ الثَّالِثَةَ.`,
+`فَأَكَلَتِ الْبِنْتَانِ التَّمْرَتَيْنِ، ثُمَّ نَظَرَتَا إِلَى التَّمْرَةِ الَّتِي فِي يَدِ أُمِّهِمَا، فَلَمْ تَتَرَدَّدِ الْأُمُّ، وَشَقَّتِ التَّمْرَةَ نِصْفَيْنِ، وَأَعْطَتْ كُلَّ بِنْتٍ مِنْهُمَا نِصْفًا، وَآثَرَتِ الْأُمُّ أَنْ تُطْعِمَ ابْنَتَيْهَا وَتَبْقَى جَائِعَةً.`,
+`أُعْجِبَتْ أُمُّ الْمُؤْمِنِينَ عَائِشَةُ -رَضِيَ اللَّهُ عَنْهَا- بِمَا فَعَلَتْهُ هَذِهِ الْمَرْأَةُ، وَلَمَّا جَاءَ رَسُولُ اللَّهِ -صَلَّى اللَّهُ عَلَيْهِ وَسَلَّمَ- حَكَتْ ذَلِكَ الْمَوْقِفَ الَّذِي يَدُلُّ عَلَى إِيثَارِ الْأُمِّ، فَقَالَ لَهَا الرَّسُولُ -صَلَّى اللَّهُ عَلَيْهِ وَسَلَّمَ-: <span class="hadith">«إِنَّ اللَّهَ قَدْ أَوْجَبَ لَهَا الْجَنَّةَ»</span>.`,
+`<span class="who">الْوَالِدُ:</span> مَا أَجْمَلَ الْإِيثَارَ يَا بُنَيَّ! فَالْمُسْلِمُ الْحَقُّ يُؤْثِرُ غَيْرَهُ عَلَى نَفْسِهِ، فَيَجُوعُ؛ لِيَشْبَعَ أَخُوهُ، وَيَظْمَأُ؛ لِيَرْتَوِيَ أَخُوهُ. قَالَ تَعَالَى: <span class="ayah">﴿وَيُؤْثِرُونَ عَلَىٰ أَنفُسِهِمْ وَلَوْ كَانَ بِهِمْ خَصَاصَةٌ ۚ وَمَن يُوقَ شُحَّ نَفْسِهِ فَأُولَٰئِكَ هُمُ الْمُفْلِحُونَ﴾</span> [الحشر: ٩].`
+];
+
+/* word bank from a passage (Quran excluded) */
+function wordsOf(paras){
+  const raw=paras.join(" ").replace(/<span class="ayah">.*?<\/span>/g," ").replace(/<[^>]+>/g," ").replace(/\[[^\]]*\]/g," ");
+  return raw.split(/[\s،؛:؟!.()«»\-]+/).filter(w=>w.replace(DIAC,"").length>1);
+}
+const F={
+  alif:w=>/[َ]ا(?![ً-ْ])/.test(w.slice(1))||/آ/.test(w),
+  waw:w=>/ُو(?![ً-ْ])/.test(w),
+  ya:w=>/ِي(?![ً-ْ])/.test(w),
+  shadda:w=>/ّ/.test(w),
+  fath:w=>/ً/.test(w),
+  kasr:w=>/ٍ/.test(w),
+  hamza:w=>/[أإ]/.test(w)
+};
+function bankFor(paras,feat){
+  const s=new Set();
+  wordsOf(paras).forEach(w=>{if(F[feat](w)){const n=norm(w);s.add(n);s.add(n.replace(/^(و|ف)/,""));}});
+  return s;
+}
+
+const isFil=(sent,verbRe)=>{ // returns "فعلية","اسمية" or null (either accepted)
+  const ws=norm(sent).split(" ").filter(Boolean);if(!ws.length)return null;
+  let f=ws[0];if((f==="لا"||f==="ما"||f==="قد"||f==="لم"||f==="لن")&&ws[1])f=ws[1];
+  f=f.replace(/^(و|ف)(?=...)/,"");
+  if(/^ال/.test(f)||/^(انا|انت|انتم|هو|هي|نحن|هم|هذا|هذه|ان|كان)$/.test(f))return "اسمية";
+  if(verbRe&&verbRe.test(f))return "فعلية";
+  return null;
+};
+
+const LESSONS=[
+{
+ id:"t3awn",num:"الدَّرْسُ الْأَوَّلُ",title:"التَّعَاوُنُ",plain:"التعاون",color:"var(--teal)",sub:"فوّاز وأصدقاؤه يحوّلون ساحة المدرسة إلى حديقة",
+ text:L1_TEXT,
+ stages:[
+  {lbl:"الْفَهْمُ",h:"الْفَهْمُ وَالِاسْتِيعَابُ",secs:[
+   {h:"١. أُجِيبُ شَفَهِيًّا عَنِ الْأَسْئِلَةِ الْآتِيَةِ:",note:"قولي الإجابة بصوتك، ثم اضغطي «الإجابة» لتتأكدي.",items:[{t:"oral",qs:[
+     ["مَاذَا طَلَبَ الْمُعَلِّمُ مِنْ تَلَامِيذِهِ؟","طلب منهم المشاركة باقتراحات يحافظون بها على بيئة المدرسة."],
+     ["مَا الْمَقْصُودُ بِيَوْمِ الْبِيئَةِ الْعَالَمِيِّ؟","يوم يحتفل به العالم كل عام؛ ليذكّر الناس بالمحافظة على البيئة."],
+     ["هَلْ وَافَقَ التَّلَامِيذُ جَمِيعُهُمْ عَلَى اقْتِرَاحِ فَوَّازٍ؟","لا، فقد اعترض حازم في البداية."],
+     ["مَا حُجَّةُ حَازِمٍ فِي رَفْضِ اقْتِرَاحِ فَوَّازٍ؟","أن الساحة واسعة وهم صغار."],
+     ["بِمَاذَا رَدَّ فَوَّازٌ عَلَى رَفْضِ حَازِمٍ؟","قال: لا تقلق يا حازم، فبالتعاون نجتاز الصعوبات، ونحقق الغايات."],
+     ["كَيْفَ تَعَاوَنَ الْمُعَلِّمُ مَعَ التَّلَامِيذِ؟","قسّمهم مجموعات، وأحضر الشتلات، ووفّر لهم أدوات الزراعة."],
+     ["مَا نَتِيجَةُ تَعَاوُنِ الْمُعَلِّمِ مَعَ التَّلَامِيذِ؟","أصبحت الساحة حديقة خضراء غنّاء في وقت قصير وبجهد قليل."],
+     ["تَضَامُنًا مَعَ الْبَرْنَامَجِ الْوَطَنِيِّ (مائي) أُوَجِّهُ نَصِيحَةً لِلْمَجْمُوعَةِ الرَّابِعَةِ؛ لِلْعَمَلِ بِهَا أَثْنَاءَ قِيَامِهِمْ بِالْمُهِمَّاتِ الْمُسْنَدَةِ إِلَيْهِمْ.","مثال: اسقوا الشتلات بقدر حاجتها، ولا تُسرفوا في الماء."]
+   ]}]},
+   {h:"٢. أُكْمِلُ الْجَدْوَلَ الْآتِيَ:",note:"اختاري العبارة من الصندوق، ثم المسي مكانها في الجدول.",items:[{t:"match",rows:[
+     ["الِاقْتِرَاحُ الَّذِي تَقَدَّمَ بِهِ فَوَّازٌ فِي يَوْمِ الْبِيئَةِ الْعَالَمِيِّ","زراعة ساحة المدرسة لتصبح حديقة."],
+     ["الصُّعُوبَاتُ الَّتِي ذَكَرَهَا حَازِمٌ حَوْلَ اقْتِرَاحِ فَوَّازٍ","الساحة واسعة، ونحن صغار."],
+     ["حَلُّ الْمُشْكِلَةِ مِنْ وِجْهَةِ نَظَرِ فَوَّازٍ","بالتعاون نجتاز الصعوبات، ونحقق الغايات."],
+     ["عَدَدُ الْمَجْمُوعَاتِ وَمُهِمَّةُ كُلِّ مَجْمُوعَةٍ","أربع مجموعات: تنظّف الساحة، وتحفر الحفر، وتغرس الشتلات، وتسقيها بالماء."],
+     ["النَّتِيجَةُ","أصبحت الساحة حديقة خضراء غنّاء."]
+   ]}]}
+  ]},
+  {lbl:"أُنَمِّي لُغَتِي",h:"أُنَمِّي لُغَتِي",secs:[
+   {h:"١. أُعَوِّضُ الْكَلِمَةَ الْمُلَوَّنَةَ بِكَلِمَةٍ مُرَادِفَةٍ لَهَا:",items:[
+     {t:"text",stem:`طَلَبَ الْمُعَلِّمُ مِنْ تَلَامِيذِهِ الْمُشَارَكَةَ بِـ<span class="hl">اقْتِرَاحَاتٍ</span> يُحَافِظُونَ بِهَا عَلَى بِيئَةِ الْمَدْرَسَةِ.`,acc:["آراء","أفكار","مقترحات","آراء جديدة","أفكار جديدة"],ans:"آرَاء / أَفْكَار",al:1},
+     {t:"text",stem:`يَزِيدُ <span class="hl">التَّرَابُطَ</span> فِي الْمُجْتَمَعِ.`,acc:["التماسك","التلاحم","الاتحاد","التآلف","الترابط والتماسك","التعاضد"],ans:"التَّمَاسُك / التَّلَاحُم",al:1},
+     {t:"text",stem:`وَ<span class="hl">يُشِيعُ</span> الْمَحَبَّةَ وَالْمَوَدَّةَ بَيْنَ النَّاسِ.`,acc:["ينشر","يبث","يذيع"],ans:"يَنْشُرُ"},
+     {t:"text",stem:`<span class="hl">شَارَفَ</span> الْيَوْمُ الدِّرَاسِيُّ عَلَى الِانْتِهَاءِ.`,acc:["قارب","أوشك","اقترب","كاد","قرب"],ans:"قَارَبَ / أَوْشَكَ"},
+     {t:"text",stem:`أَحْضَرَ الْمُعَلِّمُ <span class="hl">الشَّتَلَاتِ</span>.`,acc:["النباتات الصغيرة","النبتات","النباتات","الغراس","الغرسات","الأشجار الصغيرة","النبتات الصغيرة","الأغراس"],ans:"النَّبَاتَات الصَّغِيرَة",al:1},
+     {t:"text",stem:`اسْتَطَعْنَا أَنْ نُحَوِّلَ سَاحَةَ الْمَدْرَسَةِ إِلَى حَدِيقَةٍ <span class="hl">غَنَّاءَ</span>.`,acc:["كثيفة الأشجار","كثيرة الأشجار","ملتفة الأشجار","كثيفة","كثيرة الشجر","كثيفة الشجر","مزهرة","خضراء"],ans:"كَثِيفَة الْأَشْجَار"}
+   ]},
+   {h:"٢. أَكْتُبُ الْكَلِمَةَ وَضِدَّهَا فِي الْفَرَاغِ الْمُنَاسِبِ: (خَصَّ – عَمَّ)",items:[
+     {t:"choice",stem:"........ الْخَيْرُ كُلَّ النَّاسِ.",o:["خَصَّ","عَمَّ"],a:"عَمَّ"},
+     {t:"choice",stem:"........ مُدِيرُ الْمَدْرَسَةِ الطَّالِبَ الْمُتَفَوِّقَ بِهَدِيَّةٍ ثَمِينَةٍ.",o:["خَصَّ","عَمَّ"],a:"خَصَّ"}
+   ]},
+   {h:"٣. أَقْرَأُ النَّصَّ السَّابِقَ، وَأَسْتَخْرِجُ مِنْهُ مَا يَأْتِي:",items:[
+     {t:"text",stem:"كَلِمَةً ضِدُّهَا (<b>كَثِيرٌ</b>)",acc:["قليل"],ans:"قَلِيل"},
+     {t:"text",stem:"كَلِمَةً مُفْرَدُهَا (<b>صُعُوبَةٌ</b>)",acc:["صعوبات","الصعوبات"],ans:"الصُّعُوبَات",al:1},
+     {t:"text",stem:"كَلِمَةً جَمْعُهَا (<b>حَدَائِقُ</b>)",acc:["حديقة","الحديقة"],ans:"حَدِيقَة",al:1},
+     {t:"text",stem:"كَلِمَةً مُذَكَّرُهَا (<b>وَاسِعٌ</b>)",acc:["واسعة"],ans:"وَاسِعَة"},
+     {t:"text",stem:"كَلِمَةً مُؤَنَّثُهَا (<b>مُسْلِمَةٌ</b>)",acc:["مسلم","المسلم"],ans:"الْمُسْلِم",al:1}
+   ]}
+  ]},
+  {lbl:"الْخَرِيطَةُ",h:"أُكْمِلُ خَرِيطَةَ الْمُفْرَدَةِ",map:{core:"تَقْلَقُ",nodes:[
+     {h:"مَعْنَاهَا",acc:["تضطرب","تخاف","تنزعج","تتوتر","تحزن","تهتم","تخشي","تفزع"],ans:"تَضْطَرِبُ"},
+     {h:"ضِدُّهَا",acc:["تطمئن","تهدأ","ترتاح","تسكن","تهدا"],ans:"تَطْمَئِنُّ"},
+     {h:"نَوْعُهَا",acc:["فعل","فعل مضارع","مضارع"],ans:"فِعْلٌ مُضَارِعٌ"},
+     {h:"الِاسْمُ مِنْهَا",acc:["قلق","القلق"],ans:"قَلَقٌ",al:1}
+   ],sentence:{root:/قلق/,verbRe:/^(ت|ي|ن|ا)?قلق/,word:"تقلق"}}},
+  {lbl:"التَّرَاكِيبُ",h:"التَّرَاكِيبُ اللُّغَوِيَّةُ",secs:[
+   {h:"أَوَّلًا: أَسْتَخْرِجُ مِنَ النَّصِّ السَّابِقِ",note:"اكتبي الكلمة كما هي في النص.",items:[
+     {t:"extract",label:"ثَلَاثَ كَلِمَاتٍ بِهَا مَدٌّ بِالْأَلِفِ",feat:"alif"},
+     {t:"extract",label:"ثَلَاثَ كَلِمَاتٍ بِهَا مَدٌّ بِالْوَاوِ",feat:"waw"},
+     {t:"extract",label:"ثَلَاثَ كَلِمَاتٍ بِهَا مَدٌّ بِالْيَاءِ",feat:"ya"},
+     {t:"extract",label:"ثَلَاثَ كَلِمَاتٍ تَحْوِي حَرْفًا مُضَعَّفًا",feat:"shadda"}
+   ]},
+   {h:"ثَانِيًا: أُكْمِلُ حَسَبَ الْمَطْلُوبِ",items:[
+     {t:"text",stem:"١. بِكَلِمَةٍ تَنْتَهِي بِتَنْوِينِ ضَمٍّ: رَدَّ حَازِمٌ: السَّاحَةُ ........ وَنَحْنُ صِغَارٌ.",acc:["واسعة"],ans:"وَاسِعَةٌ"},
+     {t:"text",stem:"رَدَّ حَازِمٌ: السَّاحَةُ وَاسِعَةٌ وَنَحْنُ ........ فَكَيْفَ يُمْكِنُنَا أَنْ نَزْرَعَهَا؟",acc:["صغار"],ans:"صِغَارٌ"},
+     {t:"text",stem:"٢. بِكَلِمَةٍ تَنْتَهِي بِتَنْوِينِ كَسْرٍ: وَفِي الْيَوْمِ التَّالِي قَسَّمَ الْمُعَلِّمُ التَّلَامِيذَ ........",acc:["مجموعات"],ans:"مَجْمُوعَاتٍ"},
+     {t:"text",stem:"وَخَصَّ كُلَّ ........ بِعَمَلٍ يَتَعَاوَنُ أَفْرَادُهَا عَلَى إِنْجَازِهِ.",acc:["مجموعة"],ans:"مَجْمُوعَةٍ"},
+     {t:"text",stem:"وَخَصَّ كُلَّ مَجْمُوعَةٍ بِـ........ يَتَعَاوَنُ أَفْرَادُهَا عَلَى إِنْجَازِهِ.",acc:["عمل","بعمل"],ans:"عَمَلٍ"},
+     {t:"free",label:"٣. أُكْمِلُ بِكَلِمَاتٍ مَبْدُوءَةٍ بِهَمْزَةِ وَصْلٍ عَلَى نَمَطِ الْمِثَالِ الْأَوَّلِ: (اِقْتِرَاحَات)",n:4,kind:"wasl",ex:"اقتراحات"},
+     {t:"free",label:"٤. أُكْمِلُ بِكَلِمَاتٍ مَبْدُوءَةٍ بِهَمْزَةِ قَطْعٍ عَلَى نَمَطِ الْمِثَالِ الْأَوَّلِ: (أَمَرَ)",n:4,kind:"qat",ex:"أمر"}
+   ]}
+  ]},
+  {lbl:"أَسْتَخْدِمُ",h:"أَسْتَخْدِمُ وَأُحَوِّلُ",secs:[
+   {h:"رَابِعًا: أَسْتَخْدِمُ — تَعَجَّبَ فَوَّازٌ فَقَالَ: مَا أَجْمَلَ الْحَدِيقَةَ! أَتَعَجَّبُ مِنَ الْمَشَاهِدِ الْآتِيَةِ:",items:[
+     {t:"text",stem:"حَدِيقَةٌ نَظِيفَةٌ ← مَا ........ الْحَدِيقَةَ!",acc:["أنظف"],ans:"أَنْظَفَ"},
+     {t:"text",stem:"شَتَلَاتٌ كَثِيرَةٌ ← مَا ........ الشَّتَلَاتِ!",acc:["أكثر"],ans:"أَكْثَرَ"},
+     {t:"text",stem:"وَرْدَةٌ زَاهِيَةٌ ← مَا ........ الْوَرْدَةَ!",acc:["أزهى","أزهي"],ans:"أَزْهَى"}
+   ]},
+   {h:"خَامِسًا: أُحَوِّلُ (الصُّورَةَ) إِلَى (عَلَمٍ) أَوْ (مُعَرَّفٍ بِالْ)",items:[
+     {t:"text",stem:"رَدَّ (........): السَّاحَةُ وَاسِعَةٌ وَنَحْنُ صِغَارٌ، فَكَيْفَ يُمْكِنُنَا أَنْ نَزْرَعَهَا؟",acc:["حازم"],ans:"حَازِمٌ"},
+     {t:"text",stem:"وَثَالِثَةٌ تَغْرِسُ ........",acc:["الشتلات"],ans:"الشَّتَلَاتِ"},
+     {t:"text",stem:"وَرَابِعَةٌ تَسْقِيهَا بِـ........",acc:["الماء","بالماء"],ans:"الْمَاءِ"}
+   ]},
+   {h:"ج. أُحَوِّلُ (النَّكِرَةَ) إِلَى (مَعْرِفَةٍ): مِثَال: سَاحَةٌ ← السَّاحَةُ",items:[
+     {t:"text",stem:"يَوْمٌ ←",acc:["اليوم"],ans:"الْيَوْمُ"},
+     {t:"text",stem:"مُعَلِّمٌ ←",acc:["المعلم"],ans:"الْمُعَلِّمُ"},
+     {t:"text",stem:"صُعُوبَاتٌ ←",acc:["الصعوبات"],ans:"الصُّعُوبَاتُ"},
+     {t:"text",stem:"شَتَلَاتٌ ←",acc:["الشتلات"],ans:"الشَّتَلَاتُ"},
+     {t:"text",stem:"تَعَاوُنٌ ←",acc:["التعاون"],ans:"التَّعَاوُنُ"},
+     {t:"text",stem:"زِرَاعَةٌ ←",acc:["الزراعة"],ans:"الزِّرَاعَةُ"},
+     {t:"text",stem:"حَدِيقَةٌ ←",acc:["الحديقة"],ans:"الْحَدِيقَةُ"}
+   ]}
+  ]}
+ ]
+},
+{
+ id:"ithar",num:"الدَّرْسُ الثَّانِي",title:"الْإِيثَارُ",plain:"الإيثار",color:"var(--orange)",sub:"فوّاز يقرأ قصة أم المؤمنين عائشة والتمرات الثلاث",
+ text:L2_TEXT,
+ stages:[
+  {lbl:"الْفَهْمُ",h:"الْفَهْمُ وَالِاسْتِيعَابُ",secs:[
+   {h:"١. أُجِيبُ شَفَهِيًّا عَنِ الْأَسْئِلَةِ الْآتِيَةِ:",note:"قولي الإجابة بصوتك، ثم اضغطي «الإجابة» لتتأكدي.",items:[{t:"oral",qs:[
+     ["مَنِ اصْطَحَبَ فَوَّازًا إِلَى الْمَكْتَبَةِ؟","والده."],
+     ["مَا عُنْوَانُ الْقِصَّةِ الَّتِي اخْتَارَهَا فَوَّازٌ؟","(الإيثار)."],
+     ["مَتَى عَادَ الْوَالِدُ مِنْ عَمَلِهِ؟ وَمَاذَا سَأَلَ فَوَّازًا؟","عاد في المساء، وسأله: هل قرأت القصة، وعرفت معنى الإيثار؟"],
+     ["مَا الْخُلُقُ الَّذِي تَحَلَّتْ بِهِ الْمَرْأَةُ الْمِسْكِينَةُ؟","الإيثار؛ فقد آثرت ابنتيها على نفسها."],
+     ["مَا رَأْيُكِ فِي تَصَرُّفِ الْمَرْأَةِ الْمِسْكِينَةِ؟","مثال: تصرف رائع؛ آثرت ابنتيها على نفسها، فأوجب الله لها الجنة."],
+     ["أَذْكُرُ ثَلَاثَةَ أَعْمَالٍ أَعْجَبَتْنِي قَامَ بِهَا فَوَّازٌ.","مثال: جمع النقود في حصّالته، وأنهى واجباته قبل الذهاب، واشترى كتابًا مفيدًا وقرأه."],
+     ["مَاذَا يَحْدُثُ لَوْ أَنَّ النَّاسَ جَمِيعَهُمُ اتَّصَفُوا بِخُلُقِ الْإِيثَارِ؟","مثال: تنتشر المحبة والرحمة بين الناس، ولا يبقى محتاج."],
+     ["أَقُصُّ الْقِصَّةَ بِأُسْلُوبِي.","احكيها بصوتك لمن حولك 😊"]
+   ]}]},
+   {h:"٢. أَمْلَأُ الْفَرَاغَاتِ الْآتِيَةَ:",items:[
+     {t:"text",stem:"١. قَرَّرَ فَوَّازٌ شِرَاءَ ........",acc:["كتاب مفيد","كتاب","كتابا مفيدا","كتابا"],ans:"كِتَابٍ مُفِيدٍ"},
+     {t:"text",stem:"٢. دَارَ الْحِوَارُ بَيْنَ ........ وَ........ (اكتبي الاسمين بينهما و)",check:v=>/فواز/.test(v)&&/(والد|ابي|ابيه|الاب)/.test(v),ans:"فَوَّازٍ وَوَالِدِهِ"},
+     {t:"text",stem:"٣. عَدَدُ التَّمَرَاتِ الَّتِي قَدَّمَتْهَا أُمُّ الْمُؤْمِنِينَ عَائِشَةُ -رَضِيَ اللَّهُ عَنْهَا- لِلْمَرْأَةِ الْمِسْكِينَةِ فِي الْقِصَّةِ ........",check:v=>/^(ثلاث|ثلاثه|3|٣)( تمرات| تمره)?$/.test(v),ans:"ثَلَاثُ تَمَرَاتٍ"}
+   ]}
+  ]},
+  {lbl:"أُنَمِّي لُغَتِي",h:"أُنَمِّي لُغَتِي",secs:[
+   {h:"١. أُعَوِّضُ الْكَلِمَةَ الْمُلَوَّنَةَ بِكَلِمَةٍ مُرَادِفَةٍ لَهَا:",items:[
+     {t:"text",stem:`الْمُسْلِمُ الْحَقُّ <span class="hl">يُؤْثِرُ</span> غَيْرَهُ عَلَى نَفْسِهِ.`,acc:["يفضل","يقدم"],ans:"يُفَضِّلُ / يُقَدِّمُ"},
+     {t:"text",stem:`فَيَجُوعُ؛ لِيَشْبَعَ أَخُوهُ، وَ<span class="hl">يَظْمَأُ</span>؛ لِيَرْتَوِيَ أَخُوهُ.`,acc:["يعطش"],ans:"يَعْطَشُ"},
+     {t:"text",stem:`قَرَّرَ فَوَّازٌ شِرَاءَ كِتَابٍ مُفِيدٍ <span class="hl">مُسْتَثْمِرًا</span> نُقُودًا كَانَ قَدْ جَمَعَهَا.`,acc:["مستغلا","مستغل","مستفيدا","مستفيد","مستخدما","مستخدم","موظفا","مستعملا","مستعمل"],ans:"مُسْتَغِلًّا / مُسْتَفِيدًا"}
+   ]},
+   {h:"٢. أَخْتَارُ الْإِجَابَةَ الصَّحِيحَةَ:",items:[
+     {t:"choice",stem:"<u>فَيَجُوعُ</u>؛ <u>لِيَشْبَعَ</u> أَخُوهُ، وَ<u>يَظْمَأُ</u>؛ <u>لِيَرْتَوِيَ</u> أَخُوهُ. — بَيْنَ الْكَلِمَاتِ الَّتِي تَحْتَهَا خَطٌّ:",o:["تَرَادُفٌ","تَضَادٌّ"],a:"تَضَادٌّ"}
+   ]}
+  ]},
+  {lbl:"الْخَرِيطَةُ",h:"أُكْمِلُ خَرِيطَةَ الْمُفْرَدَةِ",map:{core:"الْإِيثَارُ",nodes:[
+     {h:"مَعْنَاهَا",check:v=>/(تفضيل|تقديم|يفضل|يقدم|تفضل)/.test(v),ans:"تَفْضِيلُ الْغَيْرِ عَلَى النَّفْسِ"},
+     {h:"ضِدُّهَا",acc:["الأنانية","الأثرة","البخل","الشح","حب النفس","الطمع"],ans:"الْأَنَانِيَّةُ",al:1},
+     {h:"نَوْعُهَا",acc:["اسم","مصدر"],ans:"اسْمٌ"},
+     {h:"الْفِعْلُ الْمُضَارِعُ مِنْهَا",acc:["يؤثر","يوثر","يأثر"],ans:"يُؤْثِرُ"}
+   ],sentence:{root:/(ايثار|يؤثر|يوثر|اثر|تؤثر|نؤثر)/,verbRe:/^(ي|ت|ن)?(ؤ|و|ا)ثر/,word:"الإيثار"}}},
+  {lbl:"التَّرَاكِيبُ",h:"التَّرَاكِيبُ اللُّغَوِيَّةُ",secs:[
+   {h:"أَوَّلًا: أَسْتَخْرِجُ مِنَ النَّصِّ السَّابِقِ",note:"اكتبي الكلمة كما هي في النص.",items:[
+     {t:"extract",label:"ثَلَاثَ كَلِمَاتٍ فِيهَا تَنْوِينُ فَتْحٍ",feat:"fath"},
+     {t:"extract",label:"ثَلَاثَ كَلِمَاتٍ تَحْوِي هَمْزَةَ قَطْعٍ",feat:"hamza"},
+     {t:"extract",label:"ثَلَاثَ كَلِمَاتٍ فِيهَا تَنْوِينُ كَسْرٍ",feat:"kasr"},
+     {t:"extract",label:"ثَلَاثَ كَلِمَاتٍ فِيهَا حَرْفٌ مُضَعَّفٌ",feat:"shadda"}
+   ]},
+   {h:"ثَانِيًا: أُكْمِلُ حَسَبَ الْمَطْلُوبِ",items:[
+     {t:"text",stem:"١. بِكَلِمَةٍ تَنْتَهِي بِأَلِفٍ لَيِّنَةٍ (ى): أَعْطَتِ الْأُمُّ كُلَّ بِنْتٍ مِنْهُمَا نِصْفَ التَّمْرَةِ، وَآثَرَتْ أَنْ تُطْعِمَ ابْنَتَيْهَا وَ........ جَائِعَةً.",acc:["تبقى","تبقي"],ans:"تَبْقَى"},
+     {t:"text",stem:"٢. بِكَلِمَةٍ تَبْدَأُ بِهَمْزَةِ وَصْلٍ: رَدَّ الْوَالِدُ: ........ الْقِصَّةَ وَاقْرَأْهَا؛ لِتَعْرِفَ مَعْنَى الْإِيثَارِ.",acc:["اشتر","اشتري"],ans:"اشْتَرِ"},
+     {t:"text",stem:"رَدَّ الْوَالِدُ: اشْتَرِ الْقِصَّةَ وَ........؛ لِتَعْرِفَ مَعْنَى الْإِيثَارِ.",acc:["اقرأها","اقراها","اقرأ","واقرأها"],ans:"اقْرَأْهَا"},
+     {t:"free",label:"٣. أُكْمِلُ بِكَلِمَاتٍ مَبْدُوءَةٍ بِهَمْزَةِ قَطْعٍ عَلَى نَمَطِ الْمِثَالِ الْأَوَّلِ: (أَرَادَ)",n:4,kind:"qat",ex:"أراد"},
+     {t:"free",label:"٤. أُكْمِلُ بِكَلِمَاتٍ مَبْدُوءَةٍ بِـ(الْ) التَّعْرِيفِ عَلَى نَمَطِ الْمِثَالِ الْأَوَّلِ: (الْكِتَابُ)",n:4,kind:"al",ex:"الكتاب"}
+   ]}
+  ]},
+  {lbl:"أَسْتَخْدِمُ",h:"أَسْتَخْدِمُ وَأُحَوِّلُ",secs:[
+   {h:"رَابِعًا: أَسْتَخْدِمُ (مَا أَحْوَجَ – مَا أَجْمَلَ – مَا أَطْوَلَ – مَا أَكْثَرَ) — مِثَال: مَا أَجْمَلَ الْإِيثَارَ!",note:"لا تنسَي علامة التعجب (!) في نهاية الجملة.",items:[
+     {t:"choice",stem:"٢. ........ خُلُقَ الْمُسْلِمِ!",o:["مَا أَحْوَجَ","مَا أَجْمَلَ","مَا أَطْوَلَ","مَا أَكْثَرَ"],a:"مَا أَجْمَلَ"},
+     {t:"choice",stem:"٣. ........ الْقِصَصَ الَّتِي قَرَأْتُهَا!",o:["مَا أَحْوَجَ","مَا أَجْمَلَ","مَا أَطْوَلَ","مَا أَكْثَرَ"],a:"مَا أَكْثَرَ"},
+     {t:"choice",stem:"٤. ........ الْفَقِيرَ إِلَى الطَّعَامِ!",o:["مَا أَحْوَجَ","مَا أَجْمَلَ","مَا أَطْوَلَ","مَا أَكْثَرَ"],a:"مَا أَحْوَجَ"},
+     {t:"choice",stem:"٥. ........ الْقِصَّةَ!",o:["مَا أَحْوَجَ","مَا أَجْمَلَ","مَا أَطْوَلَ","مَا أَكْثَرَ"],a:["مَا أَطْوَلَ","مَا أَجْمَلَ"]}
+   ]},
+   {h:"خَامِسًا: أُحَوِّلُ الْمَعْرِفَةَ نَكِرَةً — مِثَال: الْمَكْتَبَةُ ← مَكْتَبَةٌ",items:[
+     {t:"text",stem:"النُّقُودُ ←",acc:["نقود"],ans:"نُقُودٌ"},
+     {t:"text",stem:"الْمُسْلِمُ ←",acc:["مسلم"],ans:"مُسْلِمٌ"},
+     {t:"text",stem:"الْمَاءُ ←",acc:["ماء"],ans:"مَاءٌ"},
+     {t:"text",stem:"الْقِصَّةُ ←",acc:["قصة"],ans:"قِصَّةٌ"}
+   ]}
+  ]}
+ ]
+}
+];
+
+/* ================= STATE ================= */
+let student="";
+const prog={}; // id -> {unlocked, stars, max, done}
+LESSONS.forEach(l=>prog[l.id]={unlocked:0,stars:0,max:0,done:false,built:false});
+let cur=null,curStage=0;
+
+/* ================= VIEWS ================= */
+const view=$("#view"),road=$("#road");
+function showWelcome(){
+  $("#topbar").hidden=true;road.hidden=true;
+  view.innerHTML="";const s=el("section","stage center");
+  s.innerHTML=`<div class="big-emoji">👋</div><h2>أَهْلًا بِكِ!</h2><p class="task">اكتبي اسمكِ لتظهر لكِ شهادة الإنجاز في نهاية كل درس.</p>
+  <input id="nameIn" type="text" autocomplete="off" placeholder="الاسم الأول واسم العائلة" aria-label="اسم الطالبة"><p class="msg" id="nameMsg"></p>
+  <div class="row" style="justify-content:center"><button class="btn" id="startBtn">ادْخُلِي إِلَى الدُّرُوسِ</button></div>`;
+  view.appendChild(s);
+  const go=()=>{const v=$("#nameIn").value.replace(/\s+/g," ").trim();
+    if(v.split(" ").length<2){const m=$("#nameMsg");m.className="msg bad";m.textContent="اكتبي اسمكِ الأول واسم العائلة.";return}
+    student=v;$("#studentName").textContent=v;$("#studentChip").hidden=false;showMenu();};
+  $("#startBtn").onclick=go;$("#nameIn").addEventListener("keydown",e=>{if(e.key==="Enter")go()});
+}
+function showMenu(){
+  cur=null;$("#topbar").hidden=true;road.hidden=true;view.innerHTML="";
+  const s=el("section","stage");s.innerHTML=`<h2>اخْتَارِي الدَّرْسَ</h2><p class="task">كل درس له مراحله، وفي نهايته شهادة إنجاز باسمكِ.</p>`;
+  const g=el("div","lessons");
+  LESSONS.forEach(l=>{const p=prog[l.id];const b=el("button","lcard"+(p.done?" done":""));b.style.setProperty("--c",l.color);
+    const st=p.done?`✅ مكتمل — ⭐ ${p.stars} / ${p.max}`:p.unlocked>0?`▶️ أكملي من حيث توقفتِ`:`ابدئي الدرس`;
+    b.innerHTML=`<span class="num">${l.num}</span><span class="ttl">${l.title}</span><span class="sub">${l.sub}</span><span class="st">${st}</span>`;
+    b.onclick=()=>openLesson(l);g.appendChild(b)});
+  s.appendChild(g);view.appendChild(s);window.scrollTo({top:0});
+}
+$("#backBtn").onclick=showMenu;
+
+let stagesEls=[];
+function openLesson(l){
+  cur=l;const p=prog[l.id];
+  if(!p.built){buildLesson(l);p.built=true}
+  stagesEls=l._els;
+  $("#topbar").hidden=false;road.hidden=false;
+  road.querySelectorAll(".stop").forEach(x=>x.remove());
+  const labels=["النَّصُّ",...l.stages.map(s=>s.lbl),"الشَّهَادَةُ"];
+  labels.forEach((lb,i)=>{const b=el("button","stop",`<span class="dot">${i===labels.length-1?"🏆":"١٢٣٤٥٦٧٨"[i]}</span><span class="lbl">${lb}</span>`);b.onclick=()=>{if(i<=p.unlocked)goStage(i)};road.appendChild(b)});
+  goStage(Math.min(p.unlocked,labels.length-1)===labels.length-1?labels.length-1:Math.min(p.unlocked,labels.length-2));
+}
+function renderRoad(){
+  if(!cur)return;const p=prog[cur.id];
+  road.querySelectorAll(".stop").forEach((b,i)=>{b.className="stop"+(i<p.unlocked?" done":i===p.unlocked?" open":" locked")+(i===curStage?" current":"")});
+  const n=road.querySelectorAll(".stop").length-1;$("#fill").style.width=((road.clientWidth-52)*Math.min(p.unlocked,n)/n)+"px";
+  $("#starCount").textContent=p.stars;$("#starMax").textContent=p.max;
+}
+window.addEventListener("resize",renderRoad);
+function goStage(i){
+  curStage=i;view.innerHTML="";view.appendChild(stagesEls[i]);
+  if(i===stagesEls.length-1)fillCert();
+  renderRoad();window.scrollTo({top:0,behavior:"smooth"});
+}
+function unlock(i){const p=prog[cur.id];if(p.unlocked<i){p.unlocked=i;renderRoad()}}
+
+/* ================= BUILD ================= */
+function buildLesson(l){
+  const p=prog[l.id];l._els=[];
+  const star=()=>{p.stars++;renderRoad()};
+  // stage 0: text
+  const s0=el("section","stage");
+  s0.innerHTML=`<h2>${l.num}: ${l.title}</h2><p class="task">اقرئي النص جيدًا، فالمراحل القادمة كلها منه.</p><div class="passage">${l.text.map(t=>`<p>${t}</p>`).join("")}</div>`;
+  const rb=el("div","row");const b0=el("button","btn","قَرَأْتُ النَّصَّ، لِنَبْدَأْ!");
+  b0.onclick=()=>{if(b0.dataset.back){const b=+b0.dataset.back;delete b0.dataset.back;b0.textContent="قَرَأْتُ النَّصَّ، لِنَبْدَأْ!";goStage(b);return}unlock(1);goStage(1)};
+  rb.appendChild(b0);s0.appendChild(rb);l._els.push(s0);l._b0=b0;
+
+  l.stages.forEach((st,si)=>{
+    const s=el("section","stage");s.innerHTML=`<h2>${st.h}</h2>`;
+    let need=0,got=0;const fb=el("div","feedback");fb.hidden=true;
+    const isLast=si===l.stages.length-1;
+    fb.innerHTML=`<span>${["أحسنتِ! 🎉","رائع! 🌟","ممتاز! 💪","أبدعتِ! ✨","أنهيتِ الدرس! 🏆"][isLast?4:si%4]}</span>`;
+    const nb=el("button","btn",isLast?"اسْتَلِمِي الشَّهَادَةَ":"الْمَرْحَلَةُ التَّالِيَةُ");nb.onclick=()=>goStage(si+2);fb.appendChild(nb);
+    const ctx={req(){need++;},done(first){if(first)star();if(++got===need){unlock(si+2);fb.hidden=false;if(isLast){p.done=true;confetti()}}},star};
+    // reserve requirements counted via items; star max counted per required item
+    if(st.secs)st.secs.forEach(sec=>{const d=el("div","sec");d.innerHTML=`<h3>${sec.h}</h3>${sec.note?`<p class="task">${sec.note}</p>`:""}`;sec.items.forEach(it=>build(it,d,ctx,l));s.appendChild(d)});
+    if(st.map)buildMap(st.map,s,ctx);
+    const pk=el("div","row");const pb=el("button","btn ghost","👀 أُرَاجِعُ النَّصَّ");pb.onclick=()=>{l._b0.dataset.back=si+1;l._b0.textContent="الْعَوْدَةُ إِلَى الْمَرْحَلَةِ";goStage(0)};pk.appendChild(pb);
+    s.appendChild(pk);s.appendChild(fb);
+    p.max+=need;l._els.push(s);
+  });
+  // certificate stage
+  const c=el("section","stage center");
+  c.innerHTML=`<div class="cert"><div class="cert-in">
+    <div class="cert-top"><span>ابتدائية مثملة</span><span class="cdate"></span></div>
+    <div class="cert-medal">🏅</div><h2 class="cert-title">شَهَادَةُ إِنْجَازٍ</h2>
+    <p class="cert-line">تُمنح هذه الشهادة للطالبة المتميزة</p><p class="cert-name cname"></p>
+    <p class="cert-line">لإتمامها درس <b>«${l.plain}»</b> من وحدة أخلاق المسلم بنجاح</p>
+    <div class="cert-stars">⭐ <span class="cstars"></span></div><p class="cert-line cmsg"></p>
+    <div class="cert-sign"><span>المعلمة</span><b>حصة القرشي</b></div></div></div>
+    <div class="row noprint" style="justify-content:center"><button class="btn csave">⬇️ تَحْمِيلُ الشَّهَادَةِ</button><button class="btn ghost cprint">🖨️ طِبَاعَةٌ</button></div>
+    <div class="row noprint" style="justify-content:center"><button class="btn ghost cmenu">📚 الدُّرُوسُ</button></div>`;
+  c.querySelector(".cprint").onclick=()=>window.print();
+  c.querySelector(".cmenu").onclick=showMenu;
+  c.querySelector(".csave").onclick=()=>saveCert(l);
+  l._els.push(c);
+}
+function grade(p){return p.stars>=p.max*0.85?"أداء ممتاز! 🌟":p.stars>=p.max*0.6?"أداء جيد جدًا 👏":"أحسنتِ المحاولة 💪"}
+function fillCert(){
+  const p=prog[cur.id],c=stagesEls[stagesEls.length-1];
+  c.querySelector(".cname").textContent=student;
+  c.querySelector(".cdate").textContent=new Date().toLocaleDateString("ar-SA",{year:"numeric",month:"long",day:"numeric"});
+  c.querySelector(".cstars").textContent=p.stars;
+  c.querySelector(".cert-stars").innerHTML=`⭐ <span class="cstars">${p.stars}</span> / ${p.max}`;
+  c.querySelector(".cmsg").textContent=grade(p);
+  if(!p.done){c.querySelector(".cmsg").textContent="أكملي كل المراحل لتحصلي على الشهادة."}
+  confetti();
+}
+
+/* ---------- item builders ---------- */
+function build(it,parent,ctx,l){
+  if(it.t==="oral"){const o=el("div","oral");it.qs.forEach(([q,a],i)=>{const d=el("div","oq");d.innerHTML=`<div class="q"><span>${(i+1).toLocaleString("ar-EG")}. ${q}</span><button>الإجابة</button></div><p class="a" hidden>${a}</p>`;d.querySelector("button").onclick=e=>{const p=d.querySelector(".a");p.hidden=!p.hidden};o.appendChild(d)});parent.appendChild(o);return}
+  if(it.t==="choice"){ctx.req();const d=el("div","item");d.innerHTML=`<p class="stem">${it.stem}</p>`;optionSet(d,it.o,[].concat(it.a),f=>{d.classList.add("done");ctx.done(f)});parent.appendChild(d);return}
+  if(it.t==="text"){ctx.req();const d=el("div","item");d.innerHTML=`<p class="stem">${it.stem}</p>`;textField(d,it,f=>{d.classList.add("done");ctx.done(f)});parent.appendChild(d);return}
+  if(it.t==="match"){buildMatch(it,parent,ctx);return}
+  if(it.t==="extract"){const bank=bankFor(l.text,it.feat);multiField(it.label,3,parent,ctx,(v,used)=>{if(used.has(v))return"كتبتِ هذه الكلمة من قبل، اختاري كلمة أخرى.";return bank.has(v)?true:"هذه الكلمة ليست من النص أو لا تناسب المطلوب."});return}
+  if(it.t==="free"){multiField(it.label,it.n,parent,ctx,(v,used,raw)=>{
+      if(used.has(v)||v===norm(it.ex))return"اكتبي كلمة جديدة غير المكتوبة.";
+      raw=raw.replace(DIAC,"").trim();
+      if(/\s/.test(raw))return"اكتبي كلمة واحدة فقط.";
+      if(it.kind==="qat")return/^[أإ]/.test(raw)&&raw.length>=3?true:"الكلمة يجب أن تبدأ بهمزة قطع (أ أو إ) مكتوبة.";
+      if(it.kind==="al")return/^ال/.test(raw)&&raw.length>=5?true:"الكلمة يجب أن تبدأ بـ(ال).";
+      if(it.kind==="wasl"){const r=raw.replace(/^ال(?=ا)/,"");return/^ا[^ل]/.test(r)&&r.length>=5?true:"الكلمة يجب أن تبدأ بهمزة وصل (ا) بدون همزة، مثل: اقتراحات، استطعنا."}
+    });return}
+}
+function optionSet(container,options,correct,onDone){
+  let tried=false;const w=el("div","opts");
+  options.forEach(o=>{const b=el("button","opt",`<span class="box"></span><span>${o}</span>`);
+    b.onclick=()=>{if(correct.includes(o)){b.classList.add("ok");b.querySelector(".box").textContent="✓";w.querySelectorAll(".opt").forEach(x=>x.disabled=true);onDone(!tried)}else{tried=true;b.classList.remove("bad");void b.offsetWidth;b.classList.add("bad")}};
+    w.appendChild(b)});
+  container.appendChild(w);
+}
+function textField(container,it,onDone){
+  let tries=0,ok=false;const w=el("div","fill-in");
+  w.innerHTML=`<input type="text" placeholder="........" aria-label="الإجابة"><button class="btn small">تَحَقَّقْ</button><p class="msg"></p>`;
+  const inp=w.querySelector("input"),btn=w.querySelector("button"),m=w.querySelector(".msg");
+  const N=t=>it.al?noAl(norm(t)):norm(t);
+  const finish=(first,txt)=>{ok=true;inp.disabled=true;btn.hidden=true;inp.classList.add("ok");m.className="msg ok";m.innerHTML=txt;onDone(first)};
+  const check=()=>{if(ok)return;const v=N(inp.value);
+    if(!v){m.className="msg bad";m.textContent="اكتبي إجابتكِ أولًا.";return}
+    const good=it.check?it.check(norm(inp.value)):it.acc.some(a=>N(a)===v);
+    if(good){finish(tries===0,"✓ إجابة صحيحة")}
+    else{tries++;inp.classList.remove("bad");void inp.offsetWidth;inp.classList.add("bad");m.className="msg bad";
+      m.innerHTML="حاولي مرة أخرى، وارجعي إلى النص."+(tries>=2&&it.ans?` <button>أظهري الإجابة</button>`:"");
+      const sb=m.querySelector("button");if(sb)sb.onclick=()=>{inp.value=it.ans.split(" / ")[0];finish(false,`الإجابة: <b>${it.ans}</b>`)}}
+  };
+  btn.onclick=check;inp.addEventListener("keydown",e=>{if(e.key==="Enter")check()});
+  container.appendChild(w);
+}
+function multiField(label,n,parent,ctx,validate){
+  const d=el("div","item");d.innerHTML=`<p class="stem">${label}</p>`;const g=el("div","triple");
+  if(n===4)g.style.gridTemplateColumns="repeat(auto-fit,minmax(140px,1fr))";
+  const used=new Set();let left=n;
+  for(let i=0;i<n;i++){ctx.req();let tried=false,ok=false;
+    const w=el("div","fill-in");w.innerHTML=`<input type="text" placeholder="........" aria-label="${label} ${i+1}"><button class="btn small">تَحَقَّقْ</button><p class="msg"></p>`;
+    const inp=w.querySelector("input"),btn=w.querySelector("button"),m=w.querySelector(".msg");
+    const check=()=>{if(ok)return;const raw=inp.value.trim(),v=norm(raw);if(!v){m.className="msg bad";m.textContent="اكتبي كلمة.";return}
+      const r=validate(v,used,raw);
+      if(r===true){ok=true;used.add(v);inp.disabled=true;btn.hidden=true;inp.classList.add("ok");m.className="msg ok";m.textContent="✓";ctx.done(!tried);if(--left===0)d.classList.add("done")}
+      else{tried=true;inp.classList.remove("bad");void inp.offsetWidth;inp.classList.add("bad");m.className="msg bad";m.textContent=r}};
+    btn.onclick=check;inp.addEventListener("keydown",e=>{if(e.key==="Enter")check()});g.appendChild(w)}
+  d.appendChild(g);parent.appendChild(d);
+}
+function buildMatch(it,parent,ctx){
+  const bank=el("div","bank"),slots=el("div","slots");let sel=null;const tried=new Set();
+  shuffle(it.rows.map((r,i)=>i)).forEach(i=>{const t=el("button","tile",it.rows[i][1]);t.dataset.i=i;t.onclick=()=>{bank.querySelectorAll(".tile").forEach(x=>x.classList.remove("sel"));sel=t;t.classList.add("sel")};bank.appendChild(t)});
+  it.rows.forEach((r,i)=>{ctx.req();const row=el("div","slot");row.innerHTML=`<div class="lab">${r[0]}</div>`;const dp=el("button","drop","المسي هنا بعد اختيار العبارة");
+    dp.onclick=()=>{if(dp.classList.contains("ok"))return;if(!sel){dp.classList.remove("bad");void dp.offsetWidth;dp.classList.add("bad");return}
+      if(+sel.dataset.i===i){dp.classList.add("ok");dp.textContent=r[1];sel.remove();sel=null;dp.disabled=true;ctx.done(!tried.has(i));if(!bank.children.length)bank.hidden=true}
+      else{tried.add(i);sel.classList.remove("bad");void sel.offsetWidth;sel.classList.add("bad");dp.classList.remove("bad");void dp.offsetWidth;dp.classList.add("bad")}};
+    row.appendChild(dp);slots.appendChild(row)});
+  parent.appendChild(bank);parent.appendChild(slots);
+}
+function buildMap(mp,s,ctx){
+  const m=el("div","map");m.innerHTML=`<div class="core">${mp.core}</div>`;
+  mp.nodes.forEach(n=>{ctx.req();const d=el("div","item");d.innerHTML=`<p class="stem">${n.h}:</p>`;textField(d,n,f=>{d.classList.add("done");ctx.done(f)});m.appendChild(d)});
+  // sentence + sentence type
+  ctx.req();ctx.req();
+  const sd=el("div","item wide");sd.innerHTML=`<p class="stem">الْكَلِمَةُ فِي جُمْلَةٍ:</p><input class="big-in" type="text" placeholder="اكتبي جملة فيها كلمة «${mp.sentence.word}»" aria-label="الكلمة في جملة"><div class="row" style="margin-top:8px"><button class="btn small">تَحَقَّقْ</button></div><p class="msg"></p>`;
+  const td=el("div","item wide");td.innerHTML=`<p class="stem">نَوْعُ الْجُمْلَةِ:</p><p class="task" style="margin:0">اكتبي جملتكِ أولًا.</p>`;
+  const inp=sd.querySelector("input"),btn=sd.querySelector("button"),msg=sd.querySelector(".msg");let ok=false;
+  const check=()=>{if(ok)return;const v=norm(inp.value);
+    if(!mp.sentence.root.test(v)){msg.className="msg bad";msg.textContent=`لم أجد كلمة «${mp.sentence.word}» في جملتكِ.`;return}
+    if(v.split(" ").length<3){msg.className="msg bad";msg.textContent="اكتبي جملة كاملة من ثلاث كلمات أو أكثر.";return}
+    ok=true;inp.disabled=true;btn.hidden=true;sd.classList.add("done");msg.className="msg ok";msg.textContent="جملة جميلة! ✓";ctx.done(true);
+    const exp=isFil(inp.value,mp.sentence.verbRe);
+    td.innerHTML=`<p class="stem">نَوْعُ الْجُمْلَةِ: «${inp.value.trim()}»</p>`;
+    optionSet(td,["جُمْلَةٌ فِعْلِيَّةٌ","جُمْلَةٌ اسْمِيَّةٌ"],exp==="فعلية"?["جُمْلَةٌ فِعْلِيَّةٌ"]:exp==="اسمية"?["جُمْلَةٌ اسْمِيَّةٌ"]:["جُمْلَةٌ فِعْلِيَّةٌ","جُمْلَةٌ اسْمِيَّةٌ"],f=>{td.classList.add("done");ctx.done(f)});
+    const tip=el("p","task","تذكّري: الجملة الفعلية تبدأ بفعل، والاسمية تبدأ باسم.");tip.style.margin="6px 0 0";td.appendChild(tip);
+  };
+  btn.onclick=check;inp.addEventListener("keydown",e=>{if(e.key==="Enter")check()});
+  m.appendChild(sd);m.appendChild(td);s.appendChild(m);
+}
+
+/* ---------- certificate image ---------- */
+async function saveCert(l){
+  try{await document.fonts.ready}catch(e){}
+  const p=prog[l.id];const W=1600,H=1130,c=document.createElement("canvas");c.width=W;c.height=H;const x=c.getContext("2d");
+  const D='"Baloo Bhaijaan 2","Noto Naskh Arabic",Tahoma,sans-serif',T='"Noto Naskh Arabic",Tahoma,serif';
+  x.fillStyle="#FFFDF6";x.fillRect(0,0,W,H);x.strokeStyle="#E9B949";x.lineWidth=14;x.strokeRect(30,30,W-60,H-60);
+  x.setLineDash([16,12]);x.strokeStyle="#E9663A";x.lineWidth=4;x.strokeRect(62,62,W-124,H-124);x.setLineDash([]);
+  x.direction="rtl";x.textBaseline="middle";
+  const t=(s,y,f,col)=>{x.textAlign="center";x.font=f;x.fillStyle=col;x.fillText(s,W/2,y)};
+  x.font=`700 30px ${D}`;x.fillStyle="#6E6480";x.textAlign="right";x.fillText("ابتدائية مثملة",W-110,120);
+  x.textAlign="left";x.fillText(new Date().toLocaleDateString("ar-SA",{year:"numeric",month:"long",day:"numeric"}),110,120);
+  t("🏅",230,"110px serif","#000");t("شَهَادَةُ إِنْجَازٍ",370,`800 96px ${D}`,"#E9663A");
+  t("تُمنح هذه الشهادة للطالبة المتميزة",480,`600 42px ${T}`,"#2A2140");
+  t(student,590,`800 88px ${D}`,"#1E9C8E");x.font=`800 88px ${D}`;const nw=Math.min(x.measureText(student).width+80,W-300);x.fillStyle="#E9B949";x.fillRect(W/2-nw/2,650,nw,6);
+  t(`لإتمامها درس «${l.plain}» من وحدة أخلاق المسلم بنجاح`,730,`600 42px ${T}`,"#2A2140");
+  t(`⭐ ${p.stars} / ${p.max}   —   ${grade(p)}`,830,`800 48px ${D}`,"#2A2140");
+  x.textAlign="left";x.font=`700 30px ${D}`;x.fillStyle="#6E6480";x.fillText("المعلمة",130,950);x.font=`800 42px ${D}`;x.fillStyle="#2A2140";x.fillText("حصة القرشي",130,1005);
+  const a=document.createElement("a");a.download=`شهادة ${l.plain} - ${student}.png`;a.href=c.toDataURL("image/png");document.body.appendChild(a);a.click();a.remove();
+}
+function confetti(){if(matchMedia("(prefers-reduced-motion: reduce)").matches)return;const b=$("#burst");const em=["⭐","🎉","🌱","✨","🌟"];
+  for(let i=0;i<22;i++){const s=el("i");s.textContent=em[i%em.length];s.style.left=Math.random()*100+"%";s.style.animationDelay=Math.random()*.6+"s";b.appendChild(s);setTimeout(()=>s.remove(),2600)}}
+
+showWelcome();
+})();
+</script>
+</body>
+</html>
