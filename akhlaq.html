@@ -403,7 +403,7 @@ const LESSONS=[
 ];
 
 /* ================= STATE ================= */
-let student="سما الغريبي";
+let student="";
 const prog={}; // id -> {unlocked, stars, max, done}
 LESSONS.forEach(l=>prog[l.id]={unlocked:0,stars:0,max:0,done:false,built:false});
 let cur=null,curStage=0;
@@ -503,7 +503,7 @@ function buildLesson(l){
 function grade(p){return p.stars>=p.max*0.85?"أداء ممتاز! 🌟":p.stars>=p.max*0.6?"أداء جيد جدًا 👏":"أحسنتِ المحاولة 💪"}
 function fillCert(){
   const p=prog[cur.id],c=stagesEls[stagesEls.length-1];
-  c.querySelector(".cname").hidden=true;
+  c.querySelector(".cname").textContent=student;
   c.querySelector(".cdate").textContent=new Date().toLocaleDateString("ar-SA",{year:"numeric",month:"long",day:"numeric"});
   c.querySelector(".cstars").textContent=p.stars;
   c.querySelector(".cert-stars").innerHTML=`⭐ <span class="cstars">${p.stars}</span> / ${p.max}`;
@@ -611,15 +611,16 @@ async function saveCert(l){
   t("🏅",230,"110px serif","#000");t("شَهَادَةُ إِنْجَازٍ",370,`800 96px ${D}`,"#E9663A");
   t("تُمنح هذه الشهادة للطالبة المتميزة",480,`600 42px ${T}`,"#2A2140");
   
+  t(student,590,`800 88px ${D}`,"#1E9C8E");x.font=`800 88px ${D}`;const nw=Math.min(x.measureText(student).width+80,W-300);x.fillStyle="#E9B949";x.fillRect(W/2-nw/2,650,nw,6);
   t(`لإتمامها درس «${l.plain}» من وحدة أخلاق المسلم بنجاح`,730,`600 42px ${T}`,"#2A2140");
   t(`⭐ ${p.stars} / ${p.max}   —   ${grade(p)}`,830,`800 48px ${D}`,"#2A2140");
   x.textAlign="left";x.font=`700 30px ${D}`;x.fillStyle="#6E6480";x.fillText("المعلمة",130,950);x.font=`800 42px ${D}`;x.fillStyle="#2A2140";x.fillText("حصه القرشي",130,1005);
-  const a=document.createElement("a");a.download=`شهادة ${l.plain}.png`;a.href=c.toDataURL("image/png");document.body.appendChild(a);a.click();a.remove();
+  const a=document.createElement("a");a.download=`شهادة ${l.plain} - ${student}.png`;a.href=c.toDataURL("image/png");document.body.appendChild(a);a.click();a.remove();
 }
 function confetti(){if(matchMedia("(prefers-reduced-motion: reduce)").matches)return;const b=$("#burst");const em=["⭐","🎉","🌱","✨","🌟"];
   for(let i=0;i<22;i++){const s=el("i");s.textContent=em[i%em.length];s.style.left=Math.random()*100+"%";s.style.animationDelay=Math.random()*.6+"s";b.appendChild(s);setTimeout(()=>s.remove(),2600)}}
 
-$("#studentName").textContent=student;$("#studentChip").hidden=false;showMenu();
+showWelcome();
 })();
 </script>
 </body>
